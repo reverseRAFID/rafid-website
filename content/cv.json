@@ -1,0 +1,286 @@
+{
+  "profile": {
+    "name": "MD. Rafid Khan",
+    "tagline": "Robotics Engineer, Wireless Communication & Computer Vision",
+    "location": "Dhaka, Bangladesh",
+    "email": "rafidbd9@gmail.com",
+    "phone": "+880 1783 311941",
+    "phoneHref": "+880-1783-311941",
+    "github": "reverseRAFID",
+    "githubUrl": "https://github.com/reverseRAFID",
+    "photo": ""
+  },
+  "tabs": [
+    "Projects",
+    "Experience",
+    "CV"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "Summary",
+      "kind": "text",
+      "body": "Computer Science & Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university's Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems.",
+      "useAsIntro": true
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "kind": "entries",
+      "style": "para",
+      "entries": [
+        {
+          "id": "bracu",
+          "title": "BRAC University",
+          "subtitle": "*B.Sc. in Computer Science and Engineering*, Dhaka, Bangladesh",
+          "date": "Jan 2022 – May 2026",
+          "note": "CGPA 2.88",
+          "highlights": []
+        },
+        {
+          "id": "sjs",
+          "title": "Saint Joseph Higher Secondary School",
+          "subtitle": "*Higher Secondary School*, Dhaka, Bangladesh",
+          "date": "Jul 2018 – Apr 2020",
+          "note": "GPA 5.00",
+          "highlights": []
+        }
+      ],
+      "tab": "CV"
+    },
+    {
+      "id": "skills",
+      "title": "Technical Skills",
+      "kind": "skills",
+      "groups": [
+        {
+          "id": "languages",
+          "label": "Programming Languages",
+          "value": "C/C++, Python, Java, JavaScript, SQL, Bash, HTML, CSS, Intel 8086 Assembly Language"
+        },
+        {
+          "id": "tools",
+          "label": "Tools",
+          "value": "Git, VS Code, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer"
+        },
+        {
+          "id": "databases",
+          "label": "Databases",
+          "value": "MongoDB, MySQL"
+        },
+        {
+          "id": "frameworks",
+          "label": "Frameworks",
+          "value": "Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django"
+        },
+        {
+          "id": "os",
+          "label": "Operating Systems",
+          "value": "Linux, Windows"
+        }
+      ],
+      "tab": "CV"
+    },
+    {
+      "id": "experience",
+      "title": "Experience",
+      "kind": "entries",
+      "style": "para",
+      "entries": [
+        {
+          "id": "team-lead",
+          "title": "Team Lead",
+          "subtitle": "*BRACU Mongol-Tori*",
+          "date": "August 2025 – June 2026",
+          "highlights": [
+            "Led project planning and execution across rover development activities.",
+            "Oversaw rover-to-command-station communication strategy and performance improvements.",
+            "Directed team priorities through strategic planning and coordination."
+          ]
+        },
+        {
+          "id": "co-team-lead",
+          "title": "Co-Team Lead",
+          "subtitle": "*BRACU Mongol-Tori*",
+          "date": "Dec 2024 – May 2025",
+          "highlights": [
+            "Design and implementation of redundant non line of sight rover-to-command-station communication protocols.",
+            "Assisted in analyzing and improving rover-to-command-station communication performance.",
+            "Coordinated team activities and contributed to strategic planning."
+          ]
+        },
+        {
+          "id": "network-vision-lead",
+          "title": "Network and Vision Sub-Team Lead",
+          "subtitle": "*BRACU Mongol-Tori*",
+          "date": "Jan 2024 – Dec 2024",
+          "highlights": [
+            "Maintaining rover to base seamless point-to-point communications.",
+            "Real-time analysis and optimization of visual feed from Rover."
+          ]
+        }
+      ],
+      "tab": "Experience"
+    },
+    {
+      "id": "leadership",
+      "title": "Leadership & Strategic Partnerships",
+      "kind": "entries",
+      "style": "para",
+      "entries": [
+        {
+          "id": "sponsorship-lead",
+          "title": "Sponsorship & Business Development Lead",
+          "subtitle": "*BRACU Mongol-Tori*, BRAC University, Dhaka, Bangladesh",
+          "date": "July 2024 – July 2026",
+          "highlights": [
+            "Established strategic industry-academia collaborations and secured MyActuator, SATEL, SBG Systems like others international sponsors, pitching technical proposals that translated the team's engineering roadmap into partner-facing value propositions.",
+            "Established strategic industry-academia partnerships by securing sponsorships from international technology companies including SBG Systems, SATEL, and MyActuator, translating the team's engineering roadmap into compelling technical value propositions."
+          ]
+        }
+      ],
+      "tab": "Experience"
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "kind": "entries",
+      "style": "break",
+      "entries": [
+        {
+          "id": "jogajog",
+          "title": "Jogajog: A communication platform during 2024's internet outage",
+          "link": {
+            "label": "Daily Star coverage",
+            "url": "https://www.thedailystar.net/tech-startup/news/digital-resistance-websites-kept-the-revolution-alive-3677231"
+          },
+          "highlights": [
+            "A communication platform run under physically interconnected nodes, built with NextJS and MySQL.",
+            "The platform used the broadband connection, allowing 34,000+ users to communicate during the internet outage of student protests of July 2024."
+          ],
+          "featured": true
+        },
+        {
+          "id": "speed-monitor",
+          "title": "Network Speed Monitor via Arduino Nano",
+          "link": {
+            "label": "reverseRAFID/pc-network-speed-monitor",
+            "url": "https://github.com/reverseRAFID/pc-network-speed-monitor.git"
+          },
+          "highlights": [
+            "Real-time speed monitor via 16x2 LCD display using Arduino Nano."
+          ]
+        },
+        {
+          "id": "shohojatri",
+          "title": "Shohojatri: split fare, share ride!",
+          "link": {
+            "label": "reverseRAFID/Shohojatri",
+            "url": "https://github.com/reverseRAFID/Shohojatri.git"
+          },
+          "highlights": [
+            "The innovative ride-sharing service that makes daily life easy and economical.",
+            "An academic project for CSE370: Database Management, CSE, BRAC University."
+          ]
+        }
+      ],
+      "tab": "Projects"
+    },
+    {
+      "id": "competitions",
+      "title": "Competition Experience",
+      "kind": "entries",
+      "style": "break",
+      "entries": [
+        {
+          "id": "urc-2026",
+          "title": "University Rover Challenge 2026",
+          "subtitle": "*The Mars Society, Utah, USA*",
+          "date": "Jun 2026",
+          "highlights": [
+            "Placed **7th** among 116 international teams as Team Lead, owning comms/vision subsystem strategy and cross-team technical direction."
+          ],
+          "featured": true
+        },
+        {
+          "id": "urc-2025",
+          "title": "University Rover Challenge 2025",
+          "subtitle": "*The Mars Society, Utah, USA*",
+          "date": "Jun 2025",
+          "highlights": [
+            "Placed **8th** among 118 international teams.",
+            "Co-Team Lead: responsible for rover-to-command-station communications, real-time visual-feed analysis, and coordination of mission operations."
+          ]
+        },
+        {
+          "id": "urc-2024",
+          "title": "University Rover Challenge 2024",
+          "subtitle": "*The Mars Society, Utah, USA*",
+          "date": "Jun 2024",
+          "highlights": [
+            "Placed **21st**, serving as Network and Vision Sub-Team Lead, responsible for rover-to-command-station communication and real-time visual feed analysis."
+          ]
+        },
+        {
+          "id": "mission-oz-2022",
+          "title": "Mission Oz 2022",
+          "subtitle": "*Team Enigma Systems*",
+          "date": "2022",
+          "highlights": [
+            "Placed **9th**"
+          ]
+        },
+        {
+          "id": "nhspc-2016",
+          "title": "National High School Programming Contest 2016",
+          "subtitle": "*Junior Category*",
+          "date": "2016",
+          "highlights": [
+            "Placed **21st**"
+          ]
+        },
+        {
+          "id": "nhspc-2015",
+          "title": "National High School Programming Contest 2015",
+          "subtitle": "*Secondary Category*",
+          "date": "2015",
+          "highlights": [
+            "Placed **11th**"
+          ]
+        }
+      ],
+      "tab": "Projects"
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates & Training",
+      "kind": "entries",
+      "style": "break",
+      "entries": [
+        {
+          "id": "amateur-radio",
+          "title": "Amateur Radio Licence",
+          "subtitle": "*Bangladesh Telecommunication Regulatory Commission*",
+          "date": "May 2025",
+          "highlights": []
+        }
+      ],
+      "tab": "CV"
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "kind": "references",
+      "people": [
+        {
+          "id": "khalilur-rhaman",
+          "name": "Dr. Md. Khalilur Rhaman, PhD",
+          "affiliation": "Professor, Department of Computer Science and Engineering, BRAC University, Dhaka, Bangladesh",
+          "email": "khalilur@bracu.ac.bd",
+          "phone": "+8801752042223"
+        }
+      ],
+      "tab": "CV"
+    }
+  ]
+}

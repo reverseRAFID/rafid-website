@@ -1,0 +1,51 @@
+name: Build CV PDF
+
+# Runs when the LaTeX source changes — including the commits the web editor
+# makes. It writes only public/main_reordered.pdf, which is not a trigger path,
+# so it cannot retrigger itself.
+on:
+  push:
+    paths:
+      - main_reordered.tex
+      - .github/workflows/build-cv.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile main_reordered.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main_reordered.tex
+          # The CV preamble pulls in fontawesome5, paracol, eso-pic, needspace,
+          # changepage, lastpage and titlesec, so the full scheme is the safe
+          # choice over a minimal one.
+          texlive_version: 2024
+          args: -interaction=nonstopmode -halt-on-error -file-line-error -pdf
+
+      - name: Publish the PDF for the website
+        run: |
+          mkdir -p public
+          mv main_reordered.pdf public/main_reordered.pdf
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/main_reordered.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Rebuild CV PDF [skip ci]"
+          git push

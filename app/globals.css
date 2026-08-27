@@ -1,26 +1,669 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Adapted from the jonbarron.github.io stylesheet: Lato, the #1772d0 link
+ * blue with the #f09228 orange hover, the pale-yellow highlight, and a narrow
+ * centred measure. Rebuilt with CSS grid instead of nested <table>s, and given
+ * a dark palette and print rules the original does not have.
+ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-lato), Verdana, Helvetica, sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --muted: #666666;
+  --rule: #e2e2e2;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --highlight: #ffffd0;
+  --measure: 800px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #101114;
+    --foreground: #e6e6e6;
+    --muted: #9a9a9a;
+    --rule: #2c2e33;
+    --link: #62a8ee;
+    --link-hover: #f09228;
+    --highlight: #3a3520;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-lato), Verdana, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:focus,
+a:hover {
+  color: var(--link-hover);
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+
+/* ---------- masthead ---------- */
+
+/*
+ * jonbarron's header is a two-column table: name and bio on the left at ~63%,
+ * a circular portrait on the right at ~37%. Reproduced with grid.
+ */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.masthead[data-has-photo="true"] {
+  grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+}
+
+.masthead-text {
+  min-width: 0;
+}
+
+.name {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+}
+
+.tagline {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 6px 0 0;
+  text-align: center;
+}
+
+.bio {
+  margin: 18px 0 0;
+  text-align: justify;
+}
+
+/* The "Email / Phone / Github / CV" row, slash-separated like the original. */
+.linkrow {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+.linkrow-sep {
+  color: var(--muted);
+}
+
+.portrait {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------- tab bar ---------- */
+
+.tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 34px 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabbar-tab {
+  padding: 6px 16px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tabbar-tab:hover {
+  color: var(--link-hover);
+  background: color-mix(in srgb, var(--rule) 30%, transparent);
+}
+
+.tabbar-tab.is-active {
+  color: var(--foreground);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  margin-top: 34px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 6px;
+}
+
+.entries {
+  display: grid;
+}
+
+/*
+ * The publication row: a narrow media/date column, then the content. Matches
+ * the ~20/80 split of the original's paper table.
+ */
+.entry {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: 16px 10px;
+  border-radius: 8px;
+}
+
+.entry.is-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* span.highlight / bgcolor="#ffffd0" in the original. */
+.entry.is-featured {
+  background: var(--highlight);
+}
+
+.entry-aside {
+  min-width: 0;
+}
+
+.entry-thumb {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+.entry-meta {
+  color: var(--muted);
+  font-size: 13px;
+  padding-top: 2px;
+}
+
+.entry-note {
+  display: block;
+}
+
+.entry-main {
+  min-width: 0;
+}
+
+.entry-title {
+  font-weight: 700;
+  margin: 0;
+  font-size: 14px;
+}
+
+.entry-subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.entry-inline-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry-link {
+  margin: 3px 0 0;
+}
+
+.highlights {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 16px;
+  margin-top: 4px;
+}
+
+/* Matches \renewcommand\labelitemi{$\circ$} in the LaTeX source. */
+.highlights li::before {
+  content: "\25E6";
+  position: absolute;
+  left: 2px;
+  color: var(--muted);
+}
+
+.skill-row {
+  padding: 5px 10px;
+}
+
+.skill-label {
+  font-weight: 700;
+}
+
+.reference {
+  padding: 12px 10px;
+}
+
+.reference-name {
+  font-weight: 700;
+}
+
+.reference-detail,
+.reference-contact {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 52px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .masthead[data-has-photo="true"] {
+    grid-template-columns: 1fr;
+  }
+
+  .bio {
+    text-align: left;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-aside {
+    order: 2;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+  }
+
+  a {
+    color: #000;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  .tabbar,
+  .footer,
+  .no-print {
+    display: none;
+  }
+
+  .entry.is-featured {
+    background: none;
+  }
+
+  .section,
+  .entry {
+    break-inside: avoid;
+  }
+}
+
+/* ---------- editor ---------- */
+
+.editor {
+  min-height: 100vh;
+}
+
+.editor-gate {
+  max-width: 420px;
+}
+
+.editor-gate-form {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.editor-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--background);
+  border-bottom: 1px solid var(--rule);
+}
+
+.editor-bar-left,
+.editor-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tab {
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--foreground);
+}
+
+.tab.is-active {
+  border-color: var(--rule);
+  color: var(--foreground);
+}
+
+.button {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: var(--link);
+  border-color: var(--link);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  color: #fff;
+}
+
+.button-quiet {
+  color: var(--muted);
+  padding: 4px 9px;
+}
+
+.button-danger:hover:not(:disabled) {
+  border-color: #d14343;
+  color: #d14343;
+}
+
+.dirty-dot {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dirty-dot.is-dirty {
+  color: var(--link-hover);
+}
+
+.editor-status {
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.editor-status.is-ok {
+  color: #1a7f4b;
+  background: color-mix(in srgb, #1a7f4b 8%, transparent);
+}
+
+.editor-status.is-error {
+  color: #c23b3b;
+  background: color-mix(in srgb, #c23b3b 8%, transparent);
+}
+
+.editor-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: grid;
+  gap: 20px;
+}
+
+.editor-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.panel {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--rule) 28%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  flex: 1 1 220px;
+}
+
+.panel-title-input {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 4px 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+
+.panel-title-input:hover,
+.panel-title-input:focus {
+  border-color: var(--rule);
+  background: var(--background);
+  outline: none;
+}
+
+.panel-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-body {
+  padding: 14px;
+  display: grid;
+  gap: 14px;
+}
+
+.subpanel {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.subpanel-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subpanel-title {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field-inline {
+  max-width: 320px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.field-hint {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.field-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--link);
+}
+
+.field-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.list-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.add-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-pane {
+  border-top: 1px solid var(--rule);
+}
+
+.latex-preview {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rule) 22%, transparent);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+  max-height: 70vh;
+}
+
+
+.field-tab {
+  width: 110px;
+}
+
+.field-tab .field-input {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+button.tabbar-tab {
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
