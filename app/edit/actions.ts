@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import {
   createSession,
   destroySession,
+  loginLockoutRemainingMs,
   requireAdmin,
   verifyPassword,
 } from "@/lib/auth";
@@ -20,6 +21,14 @@ export async function login(
   formData: FormData
 ): Promise<ActionResult> {
   const password = String(formData.get("password") ?? "");
+
+  const lockedFor = loginLockoutRemainingMs();
+  if (lockedFor > 0) {
+    return {
+      ok: false,
+      message: `Too many failed attempts. Try again in ${Math.ceil(lockedFor / 60000)} minute(s).`,
+    };
+  }
 
   if (!(await verifyPassword(password))) {
     // A uniform delay so a wrong password costs the same as a right one.

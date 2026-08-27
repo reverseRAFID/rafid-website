@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { CVView } from "@/app/_components/cv-view";
 import { generateLatex } from "@/lib/latex";
+import { generateEuropassLatex } from "@/lib/latex-europass";
 import { resolveTabs } from "@/lib/tabs";
 import type {
   CV,
@@ -17,6 +18,7 @@ import type {
 } from "@/lib/cv-types";
 import { logout, saveCV, type ActionResult } from "./actions";
 import { Field, ListControls, Panel, TextArea, Toggle } from "./_fields";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 type Tab = "content" | "preview" | "latex";
 
@@ -60,9 +62,11 @@ export function Editor({ initialCV }: { initialCV: CV }) {
     [cv, savedCV]
   );
 
-  // Generated in the browser from the same module the server uses, so this is
-  // the actual file that will be written — not a mock-up of it.
+  // Generated in the browser from the same modules the server uses, so these
+  // are the actual files that will be written — not mock-ups of them.
   const latex = useMemo(() => generateLatex(cv), [cv]);
+  const europassLatex = useMemo(() => generateEuropassLatex(cv), [cv]);
+  const [latexDoc, setLatexDoc] = useState<"ats" | "europass">("ats");
 
   // The preview renders the real navbar, so it needs its own active-tab state.
   const previewTabs = useMemo(() => resolveTabs(cv), [cv]);
@@ -132,6 +136,7 @@ export function Editor({ initialCV }: { initialCV: CV }) {
         </div>
 
         <div className="editor-bar-right">
+          <ThemeToggle />
           <span className={`dirty-dot${dirty ? " is-dirty" : ""}`}>
             {dirty ? "Unsaved changes" : "Saved"}
           </span>
@@ -221,7 +226,6 @@ export function Editor({ initialCV }: { initialCV: CV }) {
             cv={cv}
             tabs={previewTabs}
             activeSlug={activePreviewSlug}
-            downloads={{ tex: "/cv.tex", pdf: null }}
             onTabSelect={setPreviewSlug}
           />
         </div>
@@ -229,12 +233,32 @@ export function Editor({ initialCV }: { initialCV: CV }) {
 
       {tab === "latex" && (
         <div className="editor-body">
+          <nav className="tabs">
+            {(
+              [
+                ["ats", "main_reordered.tex"],
+                ["europass", "europass.tex"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className={`tab${latexDoc === key ? " is-active" : ""}`}
+                onClick={() => setLatexDoc(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
           <p className="editor-note">
-            This is main_reordered.tex exactly as it will be written when you
-            save — generated from the fields above by the same code that runs on
-            the server.
+            Exactly what will be written when you save, generated from the
+            fields above by the same code that runs on the server.
+            {latexDoc === "europass" &&
+              " Europass has fixed headings, so several sections collapse into one block — set each section's Europass block below its title."}
           </p>
-          <pre className="latex-preview">{latex}</pre>
+          <pre className="latex-preview">
+            {latexDoc === "ats" ? latex : europassLatex}
+          </pre>
         </div>
       )}
     </div>
@@ -319,6 +343,27 @@ function SectionEditor({
                 onChange({ ...section, tab: event.target.value || undefined })
               }
             />
+          </label>
+          <label className="field field-tab field-europass">
+            <span className="field-label">Europass</span>
+            <select
+              className="field-input"
+              value={section.europass ?? ""}
+              onChange={(event) =>
+                onChange({
+                  ...section,
+                  europass:
+                    (event.target.value as CVSection["europass"]) || undefined,
+                })
+              }
+            >
+              <option value="">omit</option>
+              <option value="about">About me</option>
+              <option value="work">Work experience</option>
+              <option value="education">Education and training</option>
+              <option value="skills">Personal skills</option>
+              <option value="additional">Additional information</option>
+            </select>
           </label>
           <Toggle
             label="Hidden"

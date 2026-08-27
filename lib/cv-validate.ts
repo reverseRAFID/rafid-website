@@ -84,11 +84,16 @@ export function sanitiseCV(input: unknown): CV {
 function sanitiseSection(input: unknown): CVSection | null {
   const raw = record(input);
   const tab = str(raw.tab).trim();
+  const europass = str(raw.europass).trim();
+  const validBlocks = ["about", "work", "education", "skills", "additional"];
   const base = {
     id: id(raw.id, "section"),
     title: str(raw.title),
     ...(bool(raw.hidden) ? { hidden: true } : {}),
     ...(tab ? { tab } : {}),
+    ...(validBlocks.includes(europass)
+      ? { europass: europass as CVSection["europass"] }
+      : {}),
   };
 
   switch (raw.kind) {

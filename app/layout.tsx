@@ -37,7 +37,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lato.variable} h-full`}>
+    <html lang="en" className={`${lato.variable} h-full`} suppressHydrationWarning>
+      <head>
+        {/*
+          Applies the saved theme before the first paint. Without this the page
+          renders in the OS theme and then snaps to the chosen one — a visible
+          flash on every navigation.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('theme');" +
+              "if(t==='dark'||t==='light')" +
+              "document.documentElement.setAttribute('data-theme',t)}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );

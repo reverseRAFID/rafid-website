@@ -10,11 +10,7 @@ import type {
   TextSection,
 } from "@/lib/cv-types";
 import type { ResolvedTab } from "@/lib/tabs";
-
-export interface Downloads {
-  tex: string;
-  pdf?: string | null;
-}
+import type { DownloadSet } from "@/lib/downloads";
 
 /**
  * The public page, following jonbarron.github.io: a persistent two-column
@@ -31,7 +27,7 @@ export function CVView({
   cv: CV;
   tabs: ResolvedTab[];
   activeSlug: string;
-  downloads?: Downloads;
+  downloads?: DownloadSet;
   /**
    * Supplied by the editor's preview pane. Without it the tab bar renders real
    * links; with it, buttons — otherwise clicking a tab inside the editor would
@@ -67,7 +63,7 @@ function Masthead({
 }: {
   cv: CV;
   intro?: TextSection;
-  downloads?: Downloads;
+  downloads?: DownloadSet;
 }) {
   const { profile } = cv;
   const hasPhoto = Boolean(profile.photo);
@@ -87,11 +83,8 @@ function Masthead({
   if (profile.github) {
     links.push({ key: "github", label: "Github", href: profile.githubUrl });
   }
-  if (downloads?.pdf) {
-    links.push({ key: "pdf", label: "CV", href: downloads.pdf });
-  }
-  if (downloads?.tex) {
-    links.push({ key: "tex", label: "LaTeX", href: downloads.tex });
+  if (downloads?.featured) {
+    links.push({ key: "cv", label: "CV", href: downloads.featured });
   }
 
   return (

@@ -6,13 +6,14 @@ const COOKIE_NAME = "cv_admin_session";
 const SESSION_DAYS = 7;
 
 /**
- * The unguessable path segment for the editor, e.g. /edit/<token>.
- * Unset in production means the editor does not exist at any URL.
+ * Optional unguessable alias for the editor: /edit/<token>.
+ *
+ * The editor's real entry point is /edit, gated by password. This is extra
+ * obscurity for anyone who wants it, not the security boundary — returning
+ * null simply means the alias is off.
  */
 export function adminPathToken(): string | null {
-  const token = process.env.ADMIN_PATH_TOKEN;
-  if (token) return token;
-  return process.env.NODE_ENV === "development" ? "dev" : null;
+  return process.env.ADMIN_PATH_TOKEN || null;
 }
 
 function adminPassword(): string | null {
@@ -64,14 +65,55 @@ async function sign(payload: string, secret: string): Promise<string> {
   return base64url(signature);
 }
 
+/** The password is the whole gate, so it alone decides whether editing exists. */
 export function isAdminConfigured(): boolean {
-  return adminPathToken() !== null && adminPassword() !== null;
+  return adminPassword() !== null;
+}
+
+/*
+ * Failed-attempt throttle. /edit is a discoverable URL, so the sign-in form
+ * will be found by scanners; this makes guessing expensive.
+ *
+ * Deliberately in-memory: it resets on redeploy and is per serverless instance,
+ * so it is a speed bump rather than a real limiter. Combined with a long random
+ * password that is enough here. A shared store would be the fix if this ever
+ * guarded something more valuable.
+ */
+const MAX_ATTEMPTS = 8;
+const LOCKOUT_MS = 10 * 60 * 1000;
+let failures = 0;
+let lockedUntil = 0;
+
+export function loginLockoutRemainingMs(): number {
+  return Math.max(0, lockedUntil - Date.now());
+}
+
+function recordFailure(): void {
+  failures += 1;
+  if (failures >= MAX_ATTEMPTS) {
+    lockedUntil = Date.now() + LOCKOUT_MS;
+    failures = 0;
+  }
+}
+
+function recordSuccess(): void {
+  failures = 0;
+  lockedUntil = 0;
 }
 
 export async function verifyPassword(candidate: string): Promise<boolean> {
   const expected = adminPassword();
   if (!expected) return false;
-  return timingSafeEqual(candidate, expected);
+
+  if (loginLockoutRemainingMs() > 0) return false;
+
+  if (timingSafeEqual(candidate, expected)) {
+    recordSuccess();
+    return true;
+  }
+
+  recordFailure();
+  return false;
 }
 
 export async function createSession(): Promise<void> {

@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { CVView } from "../_components/cv-view";
+import { ThemeToggle } from "../_components/theme-toggle";
 import { SiteFooter } from "../_components/site-footer";
 import { loadCV } from "@/lib/cv";
 import { resolveTabs } from "@/lib/tabs";
-import { PDF_PUBLIC_PATH, pdfAvailable } from "@/lib/assets";
+import { buildDownloads } from "@/lib/downloads";
+import { DownloadFab } from "../_components/download-fab";
 
 /**
  * One page per navbar tab. Prerendered from cv.json so the tabs are real,
@@ -25,22 +27,24 @@ export default async function TabPage({
   const { tab: slug } = await params;
   const cv = await loadCV();
   const tabs = resolveTabs(cv);
+  const downloads = buildDownloads();
 
   const active = tabs.find((tab) => tab.slug === slug);
   if (!active || tabs.indexOf(active) === 0) notFound();
 
   return (
     <div className="wrap">
+      <div className="topbar">
+        <ThemeToggle />
+      </div>
       <CVView
         cv={cv}
         tabs={tabs}
         activeSlug={active.slug}
-        downloads={{
-          tex: "/cv.tex",
-          pdf: pdfAvailable() ? PDF_PUBLIC_PATH : null,
-        }}
+        downloads={downloads}
       />
       <SiteFooter />
+      <DownloadFab items={downloads.items} />
     </div>
   );
 }

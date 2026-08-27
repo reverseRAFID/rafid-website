@@ -8,7 +8,7 @@
     "phoneHref": "+880-1783-311941",
     "github": "reverseRAFID",
     "githubUrl": "https://github.com/reverseRAFID",
-    "photo": ""
+    "photo": "/profile.jpg"
   },
   "tabs": [
     "Projects",
@@ -21,11 +21,13 @@
       "title": "Summary",
       "kind": "text",
       "body": "Computer Science & Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university's Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems.",
-      "useAsIntro": true
+      "useAsIntro": true,
+      "europass": "about"
     },
     {
       "id": "education",
       "title": "Education",
+      "tab": "CV",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -34,7 +36,6 @@
           "title": "BRAC University",
           "subtitle": "*B.Sc. in Computer Science and Engineering*, Dhaka, Bangladesh",
           "date": "Jan 2022 – May 2026",
-          "note": "CGPA 2.88",
           "highlights": []
         },
         {
@@ -42,15 +43,15 @@
           "title": "Saint Joseph Higher Secondary School",
           "subtitle": "*Higher Secondary School*, Dhaka, Bangladesh",
           "date": "Jul 2018 – Apr 2020",
-          "note": "GPA 5.00",
           "highlights": []
         }
       ],
-      "tab": "CV"
+      "europass": "education"
     },
     {
       "id": "skills",
       "title": "Technical Skills",
+      "tab": "CV",
       "kind": "skills",
       "groups": [
         {
@@ -79,11 +80,12 @@
           "value": "Linux, Windows"
         }
       ],
-      "tab": "CV"
+      "europass": "skills"
     },
     {
       "id": "experience",
       "title": "Experience",
+      "tab": "Experience",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -120,11 +122,12 @@
           ]
         }
       ],
-      "tab": "Experience"
+      "europass": "work"
     },
     {
       "id": "leadership",
       "title": "Leadership & Strategic Partnerships",
+      "tab": "Experience",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -139,11 +142,12 @@
           ]
         }
       ],
-      "tab": "Experience"
+      "europass": "work"
     },
     {
       "id": "projects",
       "title": "Projects",
+      "tab": "Projects",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -154,11 +158,11 @@
             "label": "Daily Star coverage",
             "url": "https://www.thedailystar.net/tech-startup/news/digital-resistance-websites-kept-the-revolution-alive-3677231"
           },
+          "featured": true,
           "highlights": [
             "A communication platform run under physically interconnected nodes, built with NextJS and MySQL.",
             "The platform used the broadband connection, allowing 34,000+ users to communicate during the internet outage of student protests of July 2024."
-          ],
-          "featured": true
+          ]
         },
         {
           "id": "speed-monitor",
@@ -184,11 +188,12 @@
           ]
         }
       ],
-      "tab": "Projects"
+      "europass": "additional"
     },
     {
       "id": "competitions",
       "title": "Competition Experience",
+      "tab": "Projects",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -197,10 +202,10 @@
           "title": "University Rover Challenge 2026",
           "subtitle": "*The Mars Society, Utah, USA*",
           "date": "Jun 2026",
+          "featured": true,
           "highlights": [
             "Placed **7th** among 116 international teams as Team Lead, owning comms/vision subsystem strategy and cross-team technical direction."
-          ],
-          "featured": true
+          ]
         },
         {
           "id": "urc-2025",
@@ -249,11 +254,12 @@
           ]
         }
       ],
-      "tab": "Projects"
+      "europass": "additional"
     },
     {
       "id": "certificates",
       "title": "Certificates & Training",
+      "tab": "CV",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -265,11 +271,12 @@
           "highlights": []
         }
       ],
-      "tab": "CV"
+      "europass": "education"
     },
     {
       "id": "references",
       "title": "References",
+      "tab": "CV",
       "kind": "references",
       "people": [
         {
@@ -280,7 +287,7 @@
           "phone": "+8801752042223"
         }
       ],
-      "tab": "CV"
+      "europass": "additional"
     }
   ]
 }

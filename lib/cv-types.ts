@@ -84,7 +84,21 @@ interface SectionBase {
    * only — the .tex always emits every visible section in order.
    */
   tab?: string;
+  /**
+   * Which block of the Europass CV this section feeds. Europass has a fixed
+   * set of headings, so several sections usually collapse into one block.
+   * Omitted means the section is left out of the Europass export.
+   */
+  europass?: EuropassBlock;
 }
+
+/** The fixed Europass CV headings, in the order Europass prints them. */
+export type EuropassBlock =
+  | "about"
+  | "work"
+  | "education"
+  | "skills"
+  | "additional";
 
 export interface TextSection extends SectionBase {
   kind: "text";

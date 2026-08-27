@@ -38,8 +38,7 @@ LaTeX.
 
 ## Editing
 
-The editor lives at an unguessable path: `/edit/<ADMIN_PATH_TOKEN>`. It asks
-for a password, then gives you three tabs:
+The editor is at **`/edit`**. It asks for a password, then gives you three tabs:
 
 - **Content** — every field of the CV: profile, sections, entries, bullet
   points, skills, referees. Sections and entries can be reordered, hidden, added
@@ -80,11 +79,31 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-In development the editor defaults to `/edit/dev` with password `dev` when no
-admin variables are set. In production, an unset `ADMIN_PATH_TOKEN` means the
-editor exists at no URL at all — the route 404s.
+`.env.local` holds the real credentials for this project (gitignored).
 
-Copy `.env.example` to `.env.local` and fill it in to use real values locally.
+`ADMIN_PASSWORD` is the gate — it alone decides whether editing exists. With it
+unset, `/edit` serves a setup page naming the missing variables; in development
+only, it also falls back to the password `dev` for convenience.
+
+`ADMIN_PATH_TOKEN` is **optional**. Setting it adds a second, unguessable URL
+for the same editor at `/edit/<token>`, which still demands the password. It is
+extra obscurity, not the security boundary.
+
+Sign-in locks for 10 minutes after 8 failed attempts. The counter is in-memory,
+so it resets on redeploy and is per serverless instance — a speed bump on top of
+a long password rather than a real rate limiter.
+
+> **Environment variables are bound at deploy time.** After adding them in the
+> Vercel dashboard you must redeploy — the running deployment will not pick
+> them up.
+
+## Light and dark
+
+A toggle sits at the top right of every page and in the editor bar. It has three
+states: with no explicit choice the page follows the operating system; clicking
+sets `data-theme` on `<html>` and stores it in `localStorage`, overriding the OS
+until changed. An inline script in `<head>` applies the stored value before the
+first paint so navigating between tabs does not flash the wrong theme.
 
 ### Deploying to Vercel
 
@@ -92,8 +111,8 @@ Set these project environment variables:
 
 | Variable | Purpose |
 | --- | --- |
-| `ADMIN_PATH_TOKEN` | Secret path segment. `openssl rand -hex 16` |
-| `ADMIN_PASSWORD` | Password for the editor |
+| `ADMIN_PASSWORD` | **Required.** Password for the editor at `/edit` |
+| `ADMIN_PATH_TOKEN` | Optional. Adds an unguessable alias `/edit/<token>` |
 | `ADMIN_SESSION_SECRET` | Optional; signs the session cookie. `openssl rand -hex 32` |
 | `GITHUB_TOKEN` | Fine-grained PAT with **Contents: read and write** on this repo only |
 | `GITHUB_REPO` | e.g. `reverseRAFID/rafid-website` |
@@ -104,32 +123,66 @@ reports that it cannot save.
 
 ## Downloads
 
-The visitor-facing download is the **compiled PDF**. The `.tex` sits beside it as
-a quieter secondary link.
+Four formats, all generated from `content/cv.json`:
 
-- `/main_reordered.pdf` — the primary "Download CV (PDF)" button.
-- `/cv.tex` — "LaTeX source". Regenerated from `content/cv.json` per request and
-  served as an attachment named `main_reordered.tex`.
+| Path | What it is |
+| --- | --- |
+| `/main_reordered.pdf` | The ATS-friendly CV. Single column, machine-readable. |
+| `/europass.pdf` | The EU standard Europass layout. |
+| `/cv.tex` | LaTeX source for the ATS CV. |
+| `/europass.tex` | LaTeX source for the Europass CV, using the `europasscv` class. |
 
-### How the PDF gets built
+They live behind the **floating Download CV button** in the bottom-right corner,
+present on every tab. Pressing it opens a menu listing each format with a line
+explaining the difference; it closes on Escape, on a click outside, or on
+picking one. The header link row also keeps a single `CV` link straight to the
+ATS PDF.
 
-Vercel has no TeX distribution, so the PDF is never compiled at request time.
-It is produced in whichever of two places actually can compile it, both running
+PDFs only appear once compiled — before the first CI run they do not exist, and
+the cards for them stay hidden rather than 404ing. The `.tex` routes are
+generated per request and always work.
+
+### The Europass XML is not the published Europass schema
+
+`/europass.xml` is an HR-XML 3 / OAGIS 9 `<Candidate>` document, and both it and
+`/europass.pdf` (which embeds it as `attachment.xml`) have been verified to
+import at europass.europa.eu.
+
+It is deliberately **not** the publicly documented Cedefop "Europass XML"
+(SkillsPassport V3.x). That format is rejected by the site today — including
+Europass's own published sample file — and there is no public XSD for the
+current one. `lib/europass-candidate.ts` is therefore written against
+`reference/europass-candidate-sample.xml`, which was exported from Europass
+itself. Read `reference/README.md` before changing it; element order and a few
+non-obviously-mandatory elements matter, and the only way to check a change is
+to upload it.
+
+### The Europass PDF is a remapping, not a restyle
+
+Europass has a fixed set of headings, so several CV sections collapse into one
+Europass block. Each section's `europass` field picks its block (`about`,
+`work`, `education`, `skills`, `additional`), editable per section in the
+editor. Blocks print in Europass's order whatever order the CV uses, and a
+section with no value is left out of the export entirely.
+
+### How the PDFs get built
+
+Vercel has no TeX distribution, so PDFs are never compiled at request time.
+Both documents are built in whichever of two places can compile them, running
 the same `pdflatex` over the same generated `.tex`:
 
-| Where you edited | What rebuilds the PDF | Lag |
+| Where you edited | What rebuilds the PDFs | Lag |
 | --- | --- | --- |
-| Locally (`npm run dev`) | `lib/pdf.ts` runs `pdflatex` on save and writes `public/main_reordered.pdf` | immediate |
-| The live site | `.github/workflows/build-cv.yml` compiles on the commit and pushes the PDF | ~2 min |
+| Locally (`npm run dev`) | `lib/pdf.ts` on save | immediate |
+| The live site | `.github/workflows/build-cv.yml` on the commit | ~2 min |
 
-If no local `pdflatex` exists the save still succeeds — it just leaves the
-previous PDF alone and says so in the status message.
+If no local `pdflatex` exists the save still succeeds — it leaves the previous
+PDFs alone and says so in the status message. If one document fails to compile
+the other still gets built.
 
 The workflow needs **Settings → Actions → General → Workflow permissions →
-Read and write**. It writes only `public/main_reordered.pdf`, which is not one
-of its trigger paths, so it cannot retrigger itself.
-
-The PDF button is hidden if no PDF exists, so it never 404s.
+Read and write**. It writes only into `public/`, which is not one of its trigger
+paths, so it cannot retrigger itself.
 
 ## Adding a photo
 
@@ -150,10 +203,12 @@ two-column layout with a circular portrait. Clear the field to switch back.
 | `lib/store.ts` | The filesystem / GitHub save backends. |
 | `lib/pdf.ts` | Compiles the PDF on save where a local TeX toolchain exists. |
 | `lib/tabs.ts` | Groups sections into navbar tabs. |
+| `lib/latex-europass.ts` | cv.json → Europass LaTeX. |
+| `lib/downloads.ts` | The download formats on offer. |
 | `app/[tab]/page.tsx` | One prerendered page per tab. |
 | `lib/auth.ts` | Signed-cookie session for the editor. |
 | `app/_components/cv-view.tsx` | The page body, shared by the site and the editor preview. |
-| `app/edit/[token]/` | The editor and its Server Actions. |
+| `app/edit/` | The editor, its gate, and its Server Actions. |
 
 ## Notes on the LaTeX
 

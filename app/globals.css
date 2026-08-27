@@ -24,8 +24,13 @@
   --measure: 800px;
 }
 
+/*
+ * Dark palette, declared twice on purpose: once for "following the OS" (which
+ * an explicit light choice must be able to override) and once for an explicit
+ * dark choice. CSS has no way to share one block between the two selectors.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --background: #101114;
     --foreground: #e6e6e6;
     --muted: #9a9a9a;
@@ -34,6 +39,16 @@
     --link-hover: #f09228;
     --highlight: #3a3520;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #101114;
+  --foreground: #e6e6e6;
+  --muted: #9a9a9a;
+  --rule: #2c2e33;
+  --link: #62a8ee;
+  --link-hover: #f09228;
+  --highlight: #3a3520;
 }
 
 body {
@@ -666,4 +681,285 @@ button.tabbar-tab {
   background: none;
   font: inherit;
   cursor: pointer;
+}
+
+/* ---------- editor setup page ---------- */
+
+.setup {
+  max-width: 760px;
+}
+
+.setup-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 28px;
+  font-size: 13px;
+}
+
+.setup-table th,
+.setup-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.setup-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.setup-table .ok {
+  color: #1a7f4b;
+  font-weight: 700;
+}
+
+.setup-table .missing {
+  color: #c23b3b;
+  font-weight: 700;
+}
+
+.setup-table .optional {
+  color: var(--muted);
+}
+
+.setup-heading {
+  margin-top: 36px;
+}
+
+.setup-steps {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.setup-steps li {
+  margin-top: 8px;
+}
+
+.setup code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--rule) 40%, transparent);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---------- theme toggle ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+
+.theme-toggle {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+}
+
+/*
+ * The icon shown is the theme you would switch TO. Driven by CSS rather than
+ * React state so the server and client markup match exactly.
+ */
+.theme-icon {
+  display: none;
+}
+
+.theme-icon.is-moon {
+  display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon.is-moon {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-icon.is-sun {
+    display: inline;
+  }
+}
+
+:root[data-theme="dark"] .theme-icon.is-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon.is-sun {
+  display: inline;
+}
+
+:root[data-theme="light"] .theme-icon.is-moon {
+  display: inline;
+}
+
+:root[data-theme="light"] .theme-icon.is-sun {
+  display: none;
+}
+
+@media print {
+  .topbar {
+    display: none;
+  }
+}
+
+/* ---------- floating download button ---------- */
+
+.fab-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--link);
+  border-radius: 999px;
+  background: var(--link);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  transition:
+    background 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    transform 0.15s ease-in-out;
+}
+
+.fab:hover {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  transform: translateY(-1px);
+}
+
+.fab.is-open {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--rule);
+}
+
+.fab-icon {
+  flex: none;
+}
+
+/*
+ * The menu is anchored above the button and scrolls if it cannot fit, so a
+ * short viewport never strands an item off-screen.
+ */
+.fab-menu {
+  width: min(330px, calc(100vw - 48px));
+  max-height: min(460px, calc(100vh - 130px));
+  overflow-y: auto;
+  background: var(--background);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.20);
+  padding: 8px;
+}
+
+.fab-menu-title {
+  margin: 4px 8px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fab-item {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.fab-item:hover,
+.fab-item:focus-visible {
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  color: inherit;
+  outline: none;
+}
+
+.fab-item-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.fab-item.is-primary .fab-item-label::after {
+  content: "default";
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+.fab-item:hover .fab-item-label {
+  color: var(--link-hover);
+}
+
+.fab-item-meta {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fab-item-desc {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .fab-root {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Icon only on narrow screens, so it never crowds the content. */
+  .fab-label {
+    display: none;
+  }
+
+  .fab {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .fab-root {
+    display: none;
+  }
+}
+
+.field-europass {
+  width: 145px;
 }

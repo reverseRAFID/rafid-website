@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { login, type ActionResult } from "./actions";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(
@@ -11,6 +12,9 @@ export function LoginForm() {
 
   return (
     <div className="wrap editor-gate">
+      <div className="topbar">
+        <ThemeToggle />
+      </div>
       <h1 className="name">Edit CV</h1>
       <p className="tagline">Sign in to edit the site and the LaTeX source.</p>
 
