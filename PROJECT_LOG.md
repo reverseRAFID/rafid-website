@@ -5,6 +5,16 @@ Newest entries at the top.
 
 ---
 
+## 2026-08-28 — tab icon
+
+Deleted `app/favicon.ico` (the create-next-app Next.js logo) and replaced it
+with `app/icon.tsx`, which generates the icon from `cv.json` via `next/og`:
+initials in white on the site's `#1772d0` link blue.
+
+Generated rather than a committed binary so it follows the name in cv.json
+instead of going stale. Initials come from the last two words — "MD. Rafid Khan"
+gives "RK", not "MRK".
+
 ## 2026-08-28 — Europass import actually works now
 
 **Reported:** europa.eu would not accept `europass.pdf`; it only takes
