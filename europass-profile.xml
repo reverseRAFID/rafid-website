@@ -108,6 +108,28 @@
                 </PositionHistory>
             </EmployerHistory>
             <EmployerHistory>
+                <hr:OrganizationName>Co-founder &amp; COO</hr:OrganizationName>
+                <OrganizationContact>
+                    <Communication>
+                        <Address>
+                            <oa:CityName>Dhaka</oa:CityName>
+                            <CountryCode>bd</CountryCode>
+                        </Address>
+                    </Communication>
+                </OrganizationContact>
+                <PositionHistory>
+                    <PositionTitle typeCode="FREETEXT">BOT Engineers</PositionTitle>
+                    <eures:EmploymentPeriod>
+                        <eures:StartDate>
+                            <hr:FormattedDateTime>2025-08-01</hr:FormattedDateTime>
+                        </eures:StartDate>
+                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
+                    </eures:EmploymentPeriod>
+                    <City>Dhaka</City>
+                    <Country>bd</Country>
+                </PositionHistory>
+            </EmployerHistory>
+            <EmployerHistory>
                 <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
                 <OrganizationContact>
                     <Communication>
