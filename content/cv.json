@@ -232,7 +232,6 @@
         {
           "id": "shohojatri",
           "title": "Shohojatri: split fare, share ride!",
-          "date": "May 2024",
           "link": {
             "label": "reverseRAFID/Shohojatri",
             "url": "https://github.com/reverseRAFID/Shohojatri.git"
@@ -243,10 +242,10 @@
           ]
         },
         {
-          "id": "entry-7aaaab11",
+          "id": "entry-ab839e8c",
           "title": "RC Gear BD",
           "subtitle": "Full-Stack E-Commerce Platform ",
-          "date": "Auguest 2026",
+          "date": "August 2026",
           "featured": true,
           "highlights": [
             "- Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerised via Docker Compose.",
