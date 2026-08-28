@@ -30,6 +30,28 @@
         <hr:ID schemeID="Test-0001" schemeName="CandidateProfileID" schemeAgencyName="EUROPASS" schemeVersionID="1.0"/>
         <EmploymentHistory>
             <EmployerHistory>
+                <hr:OrganizationName>Co-founder &amp; COO</hr:OrganizationName>
+                <OrganizationContact>
+                    <Communication>
+                        <Address>
+                            <oa:CityName>Dhaka</oa:CityName>
+                            <CountryCode>bd</CountryCode>
+                        </Address>
+                    </Communication>
+                </OrganizationContact>
+                <PositionHistory>
+                    <PositionTitle typeCode="FREETEXT">BOT Engineers</PositionTitle>
+                    <eures:EmploymentPeriod>
+                        <eures:StartDate>
+                            <hr:FormattedDateTime>2025-08-01</hr:FormattedDateTime>
+                        </eures:StartDate>
+                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
+                    </eures:EmploymentPeriod>
+                    <City>Dhaka</City>
+                    <Country>bd</Country>
+                </PositionHistory>
+            </EmployerHistory>
+            <EmployerHistory>
                 <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
                 <OrganizationContact>
                     <Communication>
@@ -103,28 +125,6 @@
                         <hr:CurrentIndicator>false</hr:CurrentIndicator>
                     </eures:EmploymentPeriod>
                     <oa:Description>&lt;p&gt;Maintaining rover to base seamless point-to-point communications. Real-time analysis and optimization of visual feed from Rover.&lt;/p&gt;</oa:Description>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-            <EmployerHistory>
-                <hr:OrganizationName>Co-founder &amp; COO</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">BOT Engineers</PositionTitle>
-                    <eures:EmploymentPeriod>
-                        <eures:StartDate>
-                            <hr:FormattedDateTime>2025-08-01</hr:FormattedDateTime>
-                        </eures:StartDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
                     <City>Dhaka</City>
                     <Country>bd</Country>
                 </PositionHistory>
