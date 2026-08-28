@@ -221,7 +221,7 @@
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Java</hr:CompetencyName>
+                <hr:CompetencyName>Go</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
@@ -237,11 +237,11 @@
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>HTML</hr:CompetencyName>
+                <hr:CompetencyName>TypeScript</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>CSS</hr:CompetencyName>
+                <hr:CompetencyName>Tailwind CSS</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
@@ -254,6 +254,10 @@
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
                 <hr:CompetencyName>VS Code</hr:CompetencyName>
+            </PersonCompetency>
+            <PersonCompetency>
+                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
+                <hr:CompetencyName>Docker</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
@@ -281,11 +285,19 @@
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
+                <hr:CompetencyName>PostgreSQL</hr:CompetencyName>
+            </PersonCompetency>
+            <PersonCompetency>
+                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
                 <hr:CompetencyName>MongoDB</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
                 <hr:CompetencyName>MySQL</hr:CompetencyName>
+            </PersonCompetency>
+            <PersonCompetency>
+                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
+                <hr:CompetencyName>Gin</hr:CompetencyName>
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
@@ -321,7 +333,7 @@
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Windows</hr:CompetencyName>
+                <hr:CompetencyName>Windows. RTOS</hr:CompetencyName>
             </PersonCompetency>
         </Skills>
         <NetworksAndMemberships/>

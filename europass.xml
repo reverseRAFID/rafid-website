@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-08-28T00:00:00.000Z</CreationDate>
-    <LastUpdateDate>2026-08-28T00:00:00.000Z</LastUpdateDate>
+    <CreationDate>2026-08-28T12:32:17.387Z</CreationDate>
+    <LastUpdateDate>2026-08-28T12:32:17.387Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -141,11 +141,11 @@ Established strategic industry-academia partnerships by securing sponsorships fr
     </EducationList>
     <Skills>
       <Computer>
-        <Description>Programming Languages: C/C++, Python, Java, JavaScript, SQL, Bash, HTML, CSS, Intel 8086 Assembly Language
-Tools: Git, VS Code, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer
-Databases: MongoDB, MySQL
-Frameworks: Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django
-Operating Systems: Linux, Windows</Description>
+        <Description>Programming Languages: C/C++,  Python,  Go,  JavaScript, SQL, Bash, TypeScript, Tailwind CSS, Intel 8086 Assembly Language
+Tools: Git, VS Code, Docker, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer
+Databases: PostgreSQL, MongoDB, MySQL
+Frameworks: Gin, Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django
+Operating Systems: Linux, Windows. RTOS</Description>
       </Computer>
     </Skills>
     <AchievementList>

@@ -20,17 +20,17 @@
     {
       "id": "summary",
       "title": "Summary",
+      "europass": "about",
       "kind": "text",
       "body": "Computer Science & Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university's Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems.",
-      "useAsIntro": true,
-      "europass": "about"
+      "useAsIntro": true
     },
     {
       "id": "publications",
-      "kind": "entries",
       "title": "Publications",
       "tab": "Publications",
       "europass": "additional",
+      "kind": "entries",
       "style": "break",
       "entries": [
         {
@@ -52,6 +52,7 @@
       "id": "education",
       "title": "Education",
       "tab": "CV",
+      "europass": "education",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -69,47 +70,47 @@
           "date": "Jul 2018 – Apr 2020",
           "highlights": []
         }
-      ],
-      "europass": "education"
+      ]
     },
     {
       "id": "skills",
       "title": "Technical Skills",
       "tab": "CV",
+      "europass": "skills",
       "kind": "skills",
       "groups": [
         {
           "id": "languages",
           "label": "Programming Languages",
-          "value": "C/C++, Python, Java, JavaScript, SQL, Bash, HTML, CSS, Intel 8086 Assembly Language"
+          "value": "C/C++,  Python,  Go,  JavaScript, SQL, Bash, TypeScript, Tailwind CSS, Intel 8086 Assembly Language"
         },
         {
           "id": "tools",
           "label": "Tools",
-          "value": "Git, VS Code, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer"
+          "value": "Git, VS Code, Docker, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer"
         },
         {
           "id": "databases",
           "label": "Databases",
-          "value": "MongoDB, MySQL"
+          "value": "PostgreSQL, MongoDB, MySQL"
         },
         {
           "id": "frameworks",
           "label": "Frameworks",
-          "value": "Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django"
+          "value": "Gin, Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django"
         },
         {
           "id": "os",
           "label": "Operating Systems",
-          "value": "Linux, Windows"
+          "value": "Linux, Windows. RTOS"
         }
-      ],
-      "europass": "skills"
+      ]
     },
     {
       "id": "experience",
       "title": "Experience",
       "tab": "Experience",
+      "europass": "work",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -145,15 +146,14 @@
             "Real-time analysis and optimization of visual feed from Rover."
           ]
         }
-      ],
-      "europass": "work"
+      ]
     },
     {
       "id": "research",
-      "kind": "entries",
       "title": "Research",
       "tab": "Publications",
       "europass": "additional",
+      "kind": "entries",
       "style": "break",
       "entries": [
         {
@@ -181,6 +181,7 @@
       "id": "leadership",
       "title": "Leadership & Strategic Partnerships",
       "tab": "Experience",
+      "europass": "work",
       "kind": "entries",
       "style": "para",
       "entries": [
@@ -194,13 +195,13 @@
             "Established strategic industry-academia partnerships by securing sponsorships from international technology companies including SBG Systems, SATEL, and MyActuator, translating the team's engineering roadmap into compelling technical value propositions."
           ]
         }
-      ],
-      "europass": "work"
+      ]
     },
     {
       "id": "projects",
       "title": "Projects",
       "tab": "Projects",
+      "europass": "additional",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -240,13 +241,13 @@
             "An academic project for CSE370: Database Management, CSE, BRAC University."
           ]
         }
-      ],
-      "europass": "additional"
+      ]
     },
     {
       "id": "competitions",
       "title": "Competition Experience",
       "tab": "Projects",
+      "europass": "additional",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -306,13 +307,13 @@
             "Placed **11th**"
           ]
         }
-      ],
-      "europass": "additional"
+      ]
     },
     {
       "id": "certificates",
       "title": "Certificates & Training",
       "tab": "CV",
+      "europass": "education",
       "kind": "entries",
       "style": "break",
       "entries": [
@@ -323,13 +324,13 @@
           "date": "May 2025",
           "highlights": []
         }
-      ],
-      "europass": "education"
+      ]
     },
     {
       "id": "references",
       "title": "References",
       "tab": "CV",
+      "europass": "additional",
       "kind": "references",
       "people": [
         {
@@ -339,8 +340,7 @@
           "email": "khalilur@bracu.ac.bd",
           "phone": "+8801752042223"
         }
-      ],
-      "europass": "additional"
+      ]
     }
   ]
 }
