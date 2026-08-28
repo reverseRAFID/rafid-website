@@ -1,352 +1,235 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Candidate xsi:schemaLocation="http://www.europass.eu/1.0 Candidate.xsd" xmlns="http://www.europass.eu/1.0" xmlns:oa="http://www.openapplications.org/oagis/9" xmlns:eures="http://www.europass_eures.eu/1.0" xmlns:hr="http://www.hr-xml.org/3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <hr:DocumentID schemeID="Test-0001" schemeName="DocumentIdentifier" schemeAgencyName="EUROPASS" schemeVersionID="4.0"/>
-    <CandidateSupplier>
-        <hr:PartyID schemeID="Test-0001" schemeName="PartyID" schemeAgencyName="EUROPASS" schemeVersionID="1.0"/>
-        <hr:PartyName>Owner</hr:PartyName>
-        <PersonContact>
-            <PersonName>
-                <oa:GivenName>MD. Rafid</oa:GivenName>
-                <hr:FamilyName>Khan</hr:FamilyName>
-            </PersonName>
-        </PersonContact>
-        <hr:PrecedenceCode>1</hr:PrecedenceCode>
-    </CandidateSupplier>
-    <CandidatePerson>
-        <PersonName>
-            <oa:GivenName>MD. Rafid</oa:GivenName>
-            <hr:FamilyName>Khan</hr:FamilyName>
-        </PersonName>
-        <Communication>
-            <UseCode>home</UseCode>
-            <Address type="home">
-                <oa:CityName>Dhaka</oa:CityName>
-                <CountryCode>bd</CountryCode>
-            </Address>
-        </Communication>
-        <hr:BirthDate></hr:BirthDate>
-    </CandidatePerson>
-    <CandidateProfile languageCode="en">
-        <hr:ID schemeID="Test-0001" schemeName="CandidateProfileID" schemeAgencyName="EUROPASS" schemeVersionID="1.0"/>
-        <EmploymentHistory>
-            <EmployerHistory>
-                <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">Team Lead</PositionTitle>
-                    <eures:EmploymentPeriod>
-                        <eures:StartDate>
-                            <hr:FormattedDateTime>2025-08-01</hr:FormattedDateTime>
-                        </eures:StartDate>
-                        <eures:EndDate>
-                            <hr:FormattedDateTime>2026-06-01</hr:FormattedDateTime>
-                        </eures:EndDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
-                    <oa:Description>&lt;p&gt;Led project planning and execution across rover development activities. Oversaw rover-to-command-station communication strategy and performance improvements. Directed team priorities through strategic planning and coordination.&lt;/p&gt;</oa:Description>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-            <EmployerHistory>
-                <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">Co-Team Lead</PositionTitle>
-                    <eures:EmploymentPeriod>
-                        <eures:StartDate>
-                            <hr:FormattedDateTime>2024-12-01</hr:FormattedDateTime>
-                        </eures:StartDate>
-                        <eures:EndDate>
-                            <hr:FormattedDateTime>2025-05-01</hr:FormattedDateTime>
-                        </eures:EndDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
-                    <oa:Description>&lt;p&gt;Design and implementation of redundant non line of sight rover-to-command-station communication protocols. Assisted in analyzing and improving rover-to-command-station communication performance. Coordinated team activities and contributed to strategic planning.&lt;/p&gt;</oa:Description>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-            <EmployerHistory>
-                <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">Network and Vision Sub-Team Lead</PositionTitle>
-                    <eures:EmploymentPeriod>
-                        <eures:StartDate>
-                            <hr:FormattedDateTime>2024-01-01</hr:FormattedDateTime>
-                        </eures:StartDate>
-                        <eures:EndDate>
-                            <hr:FormattedDateTime>2024-12-01</hr:FormattedDateTime>
-                        </eures:EndDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
-                    <oa:Description>&lt;p&gt;Maintaining rover to base seamless point-to-point communications. Real-time analysis and optimization of visual feed from Rover.&lt;/p&gt;</oa:Description>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-            <EmployerHistory>
-                <hr:OrganizationName>BRACU Mongol-Tori</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">Sponsorship &amp; Business Development Lead</PositionTitle>
-                    <eures:EmploymentPeriod>
-                        <eures:StartDate>
-                            <hr:FormattedDateTime>2024-07-01</hr:FormattedDateTime>
-                        </eures:StartDate>
-                        <eures:EndDate>
-                            <hr:FormattedDateTime>2026-07-01</hr:FormattedDateTime>
-                        </eures:EndDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
-                    <oa:Description>&lt;p&gt;Established strategic industry-academia collaborations and secured MyActuator, SATEL, SBG Systems like others international sponsors, pitching technical proposals that translated the team&amp;apos;s engineering roadmap into partner-facing value propositions. Established strategic industry-academia partnerships by securing sponsorships from international technology companies including SBG Systems, SATEL, and MyActuator, translating the team&amp;apos;s engineering roadmap into compelling technical value propositions.&lt;/p&gt;</oa:Description>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-        </EmploymentHistory>
-        <EducationHistory>
-            <EducationOrganizationAttendance>
-                <hr:OrganizationName>BRAC University</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <AttendancePeriod>
-                    <EndDate>
-                        <hr:FormattedDateTime>2026-05-01</hr:FormattedDateTime>
-                    </EndDate>
-                    <Ongoing>false</Ongoing>
-                </AttendancePeriod>
-                <EducationDegree>
-                    <hr:DegreeName>B.Sc. in Computer Science and Engineering</hr:DegreeName>
-                    <NationalClassification></NationalClassification>
-                    <CreditType></CreditType>
-                    <NumberOfCredit></NumberOfCredit>
-                </EducationDegree>
-            </EducationOrganizationAttendance>
-            <EducationOrganizationAttendance>
-                <hr:OrganizationName>Saint Joseph Higher Secondary School</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <AttendancePeriod>
-                    <EndDate>
-                        <hr:FormattedDateTime>2020-04-01</hr:FormattedDateTime>
-                    </EndDate>
-                    <Ongoing>false</Ongoing>
-                </AttendancePeriod>
-                <EducationDegree>
-                    <hr:DegreeName>Higher Secondary School</hr:DegreeName>
-                    <NationalClassification></NationalClassification>
-                    <CreditType></CreditType>
-                    <NumberOfCredit></NumberOfCredit>
-                </EducationDegree>
-            </EducationOrganizationAttendance>
-            <EducationOrganizationAttendance>
-                <hr:OrganizationName>Amateur Radio Licence</hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <AttendancePeriod>
-                    <Ongoing>false</Ongoing>
-                </AttendancePeriod>
-                <EducationDegree>
-                    <hr:DegreeName>Bangladesh Telecommunication Regulatory Commission</hr:DegreeName>
-                    <NationalClassification></NationalClassification>
-                    <CreditType></CreditType>
-                    <NumberOfCredit></NumberOfCredit>
-                </EducationDegree>
-            </EducationOrganizationAttendance>
-        </EducationHistory>
-        <eures:Licenses/>
-        <Certifications/>
-        <PublicationHistory/>
-        <PersonQualifications/>
-        <EmploymentReferences/>
-        <CreativeWorks/>
-        <Projects/>
-        <SocialAndPoliticalActivities/>
-        <Skills>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>C/C++</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Python</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Java</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>JavaScript</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>SQL</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Bash</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>HTML</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>CSS</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Intel 8086 Assembly Language</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Git</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>VS Code</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>SOLIDWORKS</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>MATLAB</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Wireshark</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>LaTeX</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>LTspice</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Cisco Packet Tracer</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>MongoDB</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>MySQL</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Bootstrap</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>React.js</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>next.js</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Node.js</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Express.js</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Flask</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Django</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Linux</hr:CompetencyName>
-            </PersonCompetency>
-            <PersonCompetency>
-                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Windows</hr:CompetencyName>
-            </PersonCompetency>
-        </Skills>
-        <NetworksAndMemberships/>
-        <ConferencesAndSeminars/>
-        <VoluntaryWorks/>
-        <CourseCertifications/>
-    </CandidateProfile>
-    <RenderingInformation>
-        <Design>
-            <Template>Template1</Template>
-            <Color>Default</Color>
-            <FontSize>Medium</FontSize>
-            <Logo>FirstPage</Logo>
-            <PageNumbers>false</PageNumbers>
-            <SectionsOrder>
-                <Section>
-                    <Title>work-experience</Title>
-                </Section>
-                <Section>
-                    <Title>education-training</Title>
-                </Section>
-                <Section>
-                    <Title>profile-skills</Title>
-                </Section>
-            </SectionsOrder>
-        </Design>
-    </RenderingInformation>
-</Candidate>
+<?xml version="1.0" encoding="UTF-8"?>
+<SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
+  <DocumentInfo>
+    <DocumentType>ECV</DocumentType>
+    <CreationDate>2026-08-28T00:00:00.000Z</CreationDate>
+    <LastUpdateDate>2026-08-28T00:00:00.000Z</LastUpdateDate>
+    <XSDVersion>V3.0</XSDVersion>
+    <Generator>rafid-website</Generator>
+  </DocumentInfo>
+  <LearnerInfo>
+    <Identification>
+      <PersonName>
+        <FirstName>MD. Rafid</FirstName>
+        <Surname>Khan</Surname>
+      </PersonName>
+      <ContactInfo>
+        <Address>
+          <Contact>
+            <Municipality>Dhaka</Municipality>
+            <Country>
+              <Code>BD</Code>
+              <Label>Bangladesh</Label>
+            </Country>
+          </Contact>
+        </Address>
+        <Email>
+          <Contact>rafidbd9@gmail.com</Contact>
+        </Email>
+        <TelephoneList>
+          <Telephone>
+            <Contact>+880-1783-311941</Contact>
+            <Use><Code>mobile</Code></Use>
+          </Telephone>
+        </TelephoneList>
+        <WebsiteList>
+          <Website>
+            <Contact>https://github.com/reverseRAFID</Contact>
+            <Use><Code>personal</Code></Use>
+          </Website>
+        </WebsiteList>
+      </ContactInfo>
+    </Identification>
+    <Headline>
+      <Type>
+        <Code>position</Code>
+        <Label>Position</Label>
+      </Type>
+      <Description>
+        <Label>Robotics Engineer, Wireless Communication &amp; Computer Vision</Label>
+      </Description>
+    </Headline>
+    <WorkExperienceList>
+      <WorkExperience>
+        <Period>
+          <From year="2025" month="--08"/>
+          <To year="2026" month="--06"/>
+          <Current>false</Current>
+        </Period>
+        <Position><Label>Team Lead</Label></Position>
+        <Activities>Led project planning and execution across rover development activities.
+Oversaw rover-to-command-station communication strategy and performance improvements.
+Directed team priorities through strategic planning and coordination.</Activities>
+        <Employer>
+          <Name>BRACU Mongol-Tori</Name>
+        </Employer>
+      </WorkExperience>
+      <WorkExperience>
+        <Period>
+          <From year="2024" month="--12"/>
+          <To year="2025" month="--05"/>
+          <Current>false</Current>
+        </Period>
+        <Position><Label>Co-Team Lead</Label></Position>
+        <Activities>Design and implementation of redundant non line of sight rover-to-command-station communication protocols.
+Assisted in analyzing and improving rover-to-command-station communication performance.
+Coordinated team activities and contributed to strategic planning.</Activities>
+        <Employer>
+          <Name>BRACU Mongol-Tori</Name>
+        </Employer>
+      </WorkExperience>
+      <WorkExperience>
+        <Period>
+          <From year="2024" month="--01"/>
+          <To year="2024" month="--12"/>
+          <Current>false</Current>
+        </Period>
+        <Position><Label>Network and Vision Sub-Team Lead</Label></Position>
+        <Activities>Maintaining rover to base seamless point-to-point communications.
+Real-time analysis and optimization of visual feed from Rover.</Activities>
+        <Employer>
+          <Name>BRACU Mongol-Tori</Name>
+        </Employer>
+      </WorkExperience>
+      <WorkExperience>
+        <Period>
+          <From year="2024" month="--07"/>
+          <To year="2026" month="--07"/>
+          <Current>false</Current>
+        </Period>
+        <Position><Label>Sponsorship &amp; Business Development Lead</Label></Position>
+        <Activities>Established strategic industry-academia collaborations and secured MyActuator, SATEL, SBG Systems like others international sponsors, pitching technical proposals that translated the team&apos;s engineering roadmap into partner-facing value propositions.
+Established strategic industry-academia partnerships by securing sponsorships from international technology companies including SBG Systems, SATEL, and MyActuator, translating the team&apos;s engineering roadmap into compelling technical value propositions.</Activities>
+        <Employer>
+          <Name>BRACU Mongol-Tori, BRAC University, Dhaka, Bangladesh</Name>
+        </Employer>
+      </WorkExperience>
+    </WorkExperienceList>
+    <EducationList>
+      <Education>
+        <Period>
+          <From year="2022" month="--01"/>
+          <To year="2026" month="--05"/>
+          <Current>false</Current>
+        </Period>
+        <Title>B.Sc. in Computer Science and Engineering, Dhaka, Bangladesh</Title>
+        <Organisation>
+          <Name>BRAC University</Name>
+        </Organisation>
+      </Education>
+      <Education>
+        <Period>
+          <From year="2018" month="--07"/>
+          <To year="2020" month="--04"/>
+          <Current>false</Current>
+        </Period>
+        <Title>Higher Secondary School, Dhaka, Bangladesh</Title>
+        <Organisation>
+          <Name>Saint Joseph Higher Secondary School</Name>
+        </Organisation>
+      </Education>
+      <Education>
+        <Period>
+          <From year="2025" month="--05"/>
+          <Current>false</Current>
+        </Period>
+        <Title>Bangladesh Telecommunication Regulatory Commission</Title>
+        <Organisation>
+          <Name>Amateur Radio Licence</Name>
+        </Organisation>
+      </Education>
+    </EducationList>
+    <Skills>
+      <Computer>
+        <Description>Programming Languages: C/C++, Python, Java, JavaScript, SQL, Bash, HTML, CSS, Intel 8086 Assembly Language
+Tools: Git, VS Code, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer
+Databases: MongoDB, MySQL
+Frameworks: Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django
+Operating Systems: Linux, Windows</Description>
+      </Computer>
+    </Skills>
+    <AchievementList>
+      <Achievement>
+        <Title>
+          <Label>Summary</Label>
+        </Title>
+        <Description>Computer Science &amp; Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university&apos;s Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems.</Description>
+      </Achievement>
+      <Achievement>
+        <Title>
+          <Label>Publications</Label>
+        </Title>
+        <Description>Analysis of Fictional Character Backstories Using Natural Language Processing and Deep Learning (Dec 2023)
+2023 26th International Conference on Computer and Information Technology (ICCIT)
+https://doi.org/10.1109/ICCIT60459.2023.10441161</Description>
+      </Achievement>
+      <Achievement>
+        <Title>
+          <Label>Research</Label>
+        </Title>
+        <Description>Adaptive Self-Supervision for Cross-Language Generalization in Multilingual Conformer-Based Visual Speech Recognition (Jan 2025 – Present)
+Field: Computer Vision
+The research explores a novel approach to multilingual visual speech recognition (VSR) through the development of a Conformer-based model enhanced with adaptive self-supervision for improved cross-language generalization.
+
+Design and Optimization of Antenna Systems for BRACU Mongol-Tori Mars Rover (Apr 2024 – Present)
+Field: Network and Vision
+Designing high-gain antenna for 900MHz and 5GHz communication modules.</Description>
+      </Achievement>
+      <Achievement>
+        <Title>
+          <Label>Projects</Label>
+        </Title>
+        <Description>Jogajog: A communication platform during 2024&apos;s internet outage
+https://www.thedailystar.net/tech-startup/news/digital-resistance-websites-kept-the-revolution-alive-3677231
+A communication platform run under physically interconnected nodes, built with NextJS and MySQL.
+The platform used the broadband connection, allowing 34,000+ users to communicate during the internet outage of student protests of July 2024.
+
+Network Speed Monitor via Arduino Nano
+https://github.com/reverseRAFID/pc-network-speed-monitor.git
+Real-time speed monitor via 16x2 LCD display using Arduino Nano.
+
+Shohojatri: split fare, share ride!
+https://github.com/reverseRAFID/Shohojatri.git
+The innovative ride-sharing service that makes daily life easy and economical.
+An academic project for CSE370: Database Management, CSE, BRAC University.</Description>
+      </Achievement>
+      <Achievement>
+        <Title>
+          <Label>Competition Experience</Label>
+        </Title>
+        <Description>University Rover Challenge 2026 (Jun 2026)
+The Mars Society, Utah, USA
+Placed 7th among 116 international teams as Team Lead, owning comms/vision subsystem strategy and cross-team technical direction.
+
+University Rover Challenge 2025 (Jun 2025)
+The Mars Society, Utah, USA
+Placed 8th among 118 international teams.
+Co-Team Lead: responsible for rover-to-command-station communications, real-time visual-feed analysis, and coordination of mission operations.
+
+University Rover Challenge 2024 (Jun 2024)
+The Mars Society, Utah, USA
+Placed 21st, serving as Network and Vision Sub-Team Lead, responsible for rover-to-command-station communication and real-time visual feed analysis.
+
+Mission Oz 2022 (2022)
+Team Enigma Systems
+Placed 9th
+
+National High School Programming Contest 2016 (2016)
+Junior Category
+Placed 21st
+
+National High School Programming Contest 2015 (2015)
+Secondary Category
+Placed 11th</Description>
+      </Achievement>
+      <Achievement>
+        <Title>
+          <Label>References</Label>
+        </Title>
+        <Description>Dr. Md. Khalilur Rhaman, PhD
+Professor, Department of Computer Science and Engineering, BRAC University, Dhaka, Bangladesh
+khalilur@bracu.ac.bd | +8801752042223</Description>
+      </Achievement>
+    </AchievementList>
+  </LearnerInfo>
+</SkillsPassport>

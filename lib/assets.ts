@@ -7,8 +7,6 @@ import { join } from "node:path";
 export const PDF_FILENAME = "main_reordered.pdf";
 export const PDF_PUBLIC_PATH = `/${PDF_FILENAME}`;
 
-export const EUROPASS_PDF_FILENAME = "europass.pdf";
-export const EUROPASS_PDF_PUBLIC_PATH = `/${EUROPASS_PDF_FILENAME}`;
 
 /**
  * Checked so a download button only appears once its file actually exists —
@@ -27,6 +25,3 @@ export function pdfAvailable(): boolean {
   return publicFileExists(PDF_FILENAME);
 }
 
-export function europassPdfAvailable(): boolean {
-  return publicFileExists(EUROPASS_PDF_FILENAME);
-}

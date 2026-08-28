@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LOCAL STUB — not an official Europass file. The original lived at
+  http://europass.cedefop.europa.eu/xml/resources/EuropassNationalities_V1.3.xsd,
+  which no longer serves anything. It is included by the official V3.0 schema,
+  so without a local file the schema cannot compile at all.
+
+  Left empty deliberately: nothing in the three official .xsd files references a
+  type from it, so an empty schema restores compilation without inventing
+  definitions.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://europass.cedefop.europa.eu/Europass"
+    targetNamespace="http://europass.cedefop.europa.eu/Europass"
+    elementFormDefault="qualified"/>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LOCAL STUB — not an official Europass file. Same situation as
+  EuropassISOCountries_V1.3.xsd: the original is no longer served anywhere.
+  Supplies the language code types as free xsd:string rather than the official
+  closed enumerations, so the schema can compile and the rest of the document
+  can be validated.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://europass.cedefop.europa.eu/Europass"
+    targetNamespace="http://europass.cedefop.europa.eu/Europass"
+    elementFormDefault="qualified">
+
+    <xsd:simpleType name="motherCode">
+        <xsd:restriction base="xsd:string"/>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="foreignCode">
+        <xsd:restriction base="xsd:string"/>
+    </xsd:simpleType>
+</xsd:schema>

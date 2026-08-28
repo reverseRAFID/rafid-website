@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { CVView } from "@/app/_components/cv-view";
 import { generateLatex } from "@/lib/latex";
-import { generateEuropassLatex } from "@/lib/latex-europass";
 import { resolveTabs } from "@/lib/tabs";
 import type {
   CV,
@@ -65,8 +64,6 @@ export function Editor({ initialCV }: { initialCV: CV }) {
   // Generated in the browser from the same modules the server uses, so these
   // are the actual files that will be written — not mock-ups of them.
   const latex = useMemo(() => generateLatex(cv), [cv]);
-  const europassLatex = useMemo(() => generateEuropassLatex(cv), [cv]);
-  const [latexDoc, setLatexDoc] = useState<"ats" | "europass">("ats");
 
   // The preview renders the real navbar, so it needs its own active-tab state.
   const previewTabs = useMemo(() => resolveTabs(cv), [cv]);
@@ -233,34 +230,15 @@ export function Editor({ initialCV }: { initialCV: CV }) {
 
       {tab === "latex" && (
         <div className="editor-body">
-          <nav className="tabs">
-            {(
-              [
-                ["ats", "main_reordered.tex"],
-                ["europass", "europass.tex"],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                className={`tab${latexDoc === key ? " is-active" : ""}`}
-                onClick={() => setLatexDoc(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
           <p className="editor-note">
-            Exactly what will be written when you save, generated from the
-            fields above by the same code that runs on the server.
-            {latexDoc === "europass" &&
-              " Europass has fixed headings, so several sections collapse into one block — set each section's Europass block below its title."}
+            main_reordered.tex exactly as it will be written when you save,
+            generated from the fields above by the same code that runs on the
+            server.
           </p>
-          <pre className="latex-preview">
-            {latexDoc === "ats" ? latex : europassLatex}
-          </pre>
+          <pre className="latex-preview">{latex}</pre>
         </div>
       )}
+
     </div>
   );
 }

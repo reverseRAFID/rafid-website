@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LOCAL STUB — not an official Europass file.
+
+  EuropassLearnerInformation_V3.0-rc7.xsd includes this schema from
+  http://europass.cedefop.europa.eu/xml/resources/EuropassISOCountries_V1.3.xsd,
+  which no longer exists: that host now serves HTML for every path, and the file
+  is not mirrored on the Interoperable Europe distribution either.
+
+  Without it the official schema cannot be compiled at all, so validating
+  anything against V3.0 is impossible offline. This stub supplies the
+  country code types the rest of the schema references, as free
+  xsd:string instead of the original closed enumerations.
+
+  Consequence: validation checks structure, element order, cardinality and all
+  other datatypes, but NOT that a country or language code is a member of the
+  official ISO lists.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://europass.cedefop.europa.eu/Europass"
+    targetNamespace="http://europass.cedefop.europa.eu/Europass"
+    elementFormDefault="qualified">
+
+    <xsd:simpleType name="countryCode">
+        <xsd:restriction base="xsd:string"/>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="nationalityCountryCode">
+        <xsd:restriction base="xsd:string"/>
+    </xsd:simpleType>
+</xsd:schema>

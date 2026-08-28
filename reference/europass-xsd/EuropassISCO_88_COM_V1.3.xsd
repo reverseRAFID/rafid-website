@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LOCAL STUB — not an official Europass file. The original lived at
+  http://europass.cedefop.europa.eu/xml/resources/EuropassISCO_88_COM_V1.3.xsd, which no longer
+  serves anything. The official V3.0 schema references it, so without a local
+  file the schema cannot compile and nothing can be validated against V3.0 at
+  all.
+
+  The type below replaces a closed code-list enumeration with a free
+  xsd:string. Structure, element order, cardinality and every other datatype are
+  still checked; membership of this particular code list is not.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://europass.cedefop.europa.eu/Europass"
+    targetNamespace="http://europass.cedefop.europa.eu/Europass"
+    elementFormDefault="qualified">
+
+    <xsd:simpleType name="isco88com-level5">
+        <xsd:restriction base="xsd:string"/>
+    </xsd:simpleType>
+</xsd:schema>

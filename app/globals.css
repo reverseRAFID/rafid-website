@@ -58,6 +58,12 @@ body {
   font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /*
+   * A long unbroken token — a repo path, a URL, an email — is wider than a
+   * 320px phone. Wrapping only kicks in when the word would otherwise
+   * overflow, so wider viewports render identically.
+   */
+  overflow-wrap: break-word;
 }
 
 a {
@@ -307,10 +313,56 @@ a:hover {
 @media (max-width: 640px) {
   .masthead[data-has-photo="true"] {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  /*
+   * Stacked, the portrait would otherwise land below the bio and the link row
+   * — a screen and a half beneath the name it belongs to. Put it first, at a
+   * size that still leaves the name above the fold on a short phone.
+   */
+  .masthead-text {
+    order: 2;
+  }
+
+  .portrait {
+    width: 148px;
+    height: 148px;
   }
 
   .bio {
     text-align: left;
+  }
+
+  /* Tap targets: the tab bar is the site's only navigation. */
+  .tabbar {
+    margin-top: 26px;
+  }
+
+  .tabbar-tab {
+    padding: 10px 14px;
+  }
+
+  /*
+   * Standalone action links — a repo, an article, a referee's address — are
+   * 17px-tall text. Give them a thumb-sized box.
+   */
+  .entry-link a,
+  .reference-contact a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+
+  /*
+   * Email / Phone / Github / CV are the page's primary actions but render as
+   * 17px-tall inline text. Give each one a real touch box without disturbing
+   * the slash-separated look.
+   */
+  .linkrow a {
+    display: inline-block;
+    min-width: 40px;
+    padding: 10px 4px;
+    text-align: center;
   }
 
   .entry {
@@ -319,6 +371,11 @@ a:hover {
 
   .entry-aside {
     order: 2;
+  }
+
+  /* Full-bleed would upscale a 160px-wide thumbnail across the whole screen. */
+  .entry-thumb {
+    max-width: 240px;
   }
 }
 
@@ -619,9 +676,15 @@ a:hover {
   line-height: 1.5;
 }
 
+/*
+ * min(240px, 100%) rather than a bare 240px: inside a .subpanel on a 320px
+ * screen the container is only ~224px, and a hard 240px minimum pushed the
+ * whole subpanel past .panel's overflow:hidden, silently shearing off the
+ * right edge of every input. Above ~280px of container the two are identical.
+ */
 .field-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -683,16 +746,83 @@ button.tabbar-tab {
   cursor: pointer;
 }
 
+/*
+ * Editor on a phone. Every control here is 34px tall or less on the desktop
+ * layout, and the sticky bar wrapped onto three rows at 320px — 140px of a
+ * 568px screen permanently gone. Roomier vertical padding on the controls plus
+ * tighter horizontal padding on the tabs fits the bar back into two rows and
+ * brings every hit box to 40px.
+ */
+@media (max-width: 640px) {
+  .editor-bar {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .editor-bar-left,
+  .editor-bar-right {
+    gap: 8px;
+  }
+
+  .tab {
+    padding: 9px 10px;
+  }
+
+  .button {
+    padding: 9px 12px;
+  }
+
+  .button-quiet {
+    padding: 9px 8px;
+    min-width: 40px;
+  }
+
+  .list-controls {
+    gap: 8px;
+  }
+
+  .field-input {
+    padding: 10px 10px;
+  }
+
+  .field-tab .field-input {
+    padding: 10px 8px;
+  }
+
+  .panel-title-input {
+    padding: 9px 8px;
+  }
+
+  .toggle input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .latex-preview {
+    padding: 12px;
+  }
+}
+
 /* ---------- editor setup page ---------- */
 
 .setup {
   max-width: 760px;
 }
 
+/*
+ * Three columns of environment-variable names do not fit a phone. The table
+ * keeps its natural width and scrolls inside this box, so the page itself
+ * never scrolls sideways.
+ */
+.setup-table-scroll {
+  margin-top: 28px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .setup-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 28px;
   font-size: 13px;
 }
 
@@ -770,6 +900,14 @@ button.tabbar-tab {
 .theme-toggle:hover {
   color: var(--link-hover);
   border-color: var(--link-hover);
+}
+
+/* Declared after the base rule, which would otherwise win the cascade. */
+@media (max-width: 640px) {
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 /*

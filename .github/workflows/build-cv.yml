@@ -1,14 +1,12 @@
-name: Build CV PDFs
+name: Build CV PDF
 
-# Runs when either LaTeX source changes — including the commits the web editor
+# Runs when the LaTeX source changes — including the commits the web editor
 # makes. It writes only into public/, which is not a trigger path, so it cannot
 # retrigger itself.
 on:
   push:
     paths:
       - main_reordered.tex
-      - europass.tex
-      - public/profile.jpg
       - .github/workflows/build-cv.yml
   workflow_dispatch:
 
@@ -25,33 +23,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The ATS CV needs fontawesome5, paracol, eso-pic, needspace, changepage,
-      # lastpage and titlesec; the Europass one needs the europasscv class.
-      # Compiled from the repo root so \includegraphics{public/profile.jpg}
-      # resolves in the Europass document.
-      - name: Compile both CVs
+      # The CV preamble pulls in fontawesome5, paracol, eso-pic, needspace,
+      # changepage, lastpage and titlesec, so the full scheme is the safe
+      # choice over a minimal one.
+      - name: Compile the CV
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: |
-            main_reordered.tex
-            europass.tex
+          root_file: main_reordered.tex
           texlive_version: 2024
           args: -interaction=nonstopmode -halt-on-error -file-line-error -pdf
 
-      - name: Publish the PDFs for the website
+      - name: Publish the PDF for the website
         run: |
           mkdir -p public
           mv main_reordered.pdf public/main_reordered.pdf
-          mv europass.pdf public/europass.pdf
 
-      - name: Commit if anything changed
+      - name: Commit if it changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/main_reordered.pdf public/europass.pdf
+          git add public/main_reordered.pdf
           if git diff --cached --quiet; then
-            echo "PDFs unchanged; nothing to commit."
+            echo "PDF unchanged; nothing to commit."
             exit 0
           fi
-          git commit -m "Rebuild CV PDFs [skip ci]"
+          git commit -m "Rebuild CV PDF [skip ci]"
           git push

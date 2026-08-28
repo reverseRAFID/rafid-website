@@ -1,11 +1,6 @@
 import "server-only";
 
-import {
-  EUROPASS_PDF_PUBLIC_PATH,
-  PDF_PUBLIC_PATH,
-  europassPdfAvailable,
-  pdfAvailable,
-} from "./assets";
+import { PDF_PUBLIC_PATH, pdfAvailable } from "./assets";
 
 export interface DownloadItem {
   href: string;
@@ -39,22 +34,20 @@ export function buildDownloads(): DownloadSet {
     });
   }
 
-  if (europassPdfAvailable()) {
-    items.push({
-      href: EUROPASS_PDF_PUBLIC_PATH,
-      label: "Europass CV",
-      meta: "PDF + XML",
-      description:
-        "The EU standard layout, with the importable Europass XML embedded inside it.",
-    });
-  }
-
   items.push({
     href: "/europass.xml",
     label: "Europass XML",
+    meta: "schema v3.0",
+    description:
+      "The published Cedefop SkillsPassport schema, validated against the official XSD.",
+  });
+
+  items.push({
+    href: "/europass-profile.xml",
+    label: "Europass profile import",
     meta: ".xml",
     description:
-      "Import this at europass.europa.eu to fill your profile automatically.",
+      "Upload at europass.europa.eu to fill the profile, then download the CV from there.",
   });
 
   items.push({
@@ -63,13 +56,6 @@ export function buildDownloads(): DownloadSet {
     meta: ".tex",
     description:
       "LaTeX for the ATS version, if you would rather compile it yourself.",
-  });
-
-  items.push({
-    href: "/europass.tex",
-    label: "Europass source",
-    meta: ".tex",
-    description: "LaTeX for the Europass version, using the europasscv class.",
   });
 
   return {

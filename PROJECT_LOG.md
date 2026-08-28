@@ -5,6 +5,131 @@ Newest entries at the top.
 
 ---
 
+## 2026-08-28 — Publications and Research, from main_copy.pdf
+
+`public/main_copy.pdf` turned out to hold two sections that were never in
+`cv.json`, which is why the earlier "reorder publications" request had nothing
+to reorder:
+
+- **Publications** — one paper: *Analysis of Fictional Character Backstories
+  Using NLP and Deep Learning*, ICCIT 2023, Cox's Bazar, DOI
+  10.1109/ICCIT60459.2023.10441161.
+- **Research** — two ongoing items: the VSR thesis (Jan 2025 –) and the
+  Mongol-Tori antenna work (Apr 2024 –).
+
+Both transcribed into `cv.json`. The DOI is a real link; the paper is marked
+`featured` so it carries the pale highlight, the way the reference template
+marks notable papers.
+
+**Placement.** Publications is now the first navbar tab, so the landing page
+opens on the academic work — the reference template's own structure. Tabs are
+now Publications · Projects · Experience · CV. In the PDF the two new sections
+sit where `main_copy.pdf` puts them: Publications straight after Summary,
+Research after Experience. The CV is now 3 pages, same as main_copy.
+
+**Not copied over:** `main_copy.pdf` carries an older Summary ("Undergraduate
+student … School of Data Science") and a different Projects order. The current
+`cv.json` text is newer and was left alone — only the two missing sections were
+taken.
+
+**One edit to the source text:** the thesis bullet reads "The reserach explores"
+in the PDF; transcribed as "research".
+
+## 2026-08-28 — Publications section
+
+Asked to put publications first, then projects. There were no publications
+anywhere in the CV — `main_reordered.tex` never had such a section, and the
+Daily Star link is press coverage of Jogajog, not a publication. So this is a
+new section, not a reorder, and it was left **empty**: inventing publications on
+someone's CV is not a formatting decision.
+
+Added `publications` to `cv.json` immediately before `projects`, on the
+Projects tab, `hidden: true`.
+
+Hidden because an empty section would otherwise render as a bare heading on the
+site and an empty `\section` in the PDF. Verified both ways: with it hidden the
+`.tex` contains no Publications section and the first tab renders
+projects → competitions; with it temporarily unhidden the tab renders
+publications → projects → competitions, which is the requested order.
+
+To use it: open the editor, find Publications, add entries, untick Hidden.
+
+## 2026-08-28 — mobile layout
+
+Ran as a separate agent. Changes confined to `app/globals.css` and
+`app/edit/_setup.tsx`; everything outside a `@media (max-width: 640px)` block is
+just three rules (`body` overflow-wrap, `.field-grid`, the setup-table wrapper).
+
+Fixed:
+- `.setup-table` forced 67px of horizontal page scroll at 320px. Now wrapped in
+  its own `overflow-x: auto` box.
+- `.field-grid` `minmax(240px, 1fr)` overflowed its track inside `.subpanel`,
+  and `.panel { overflow: hidden }` silently **clipped ~16px off the right of
+  every input** in every entry, skill and referee. Invisible to an overflow
+  check. Now `minmax(min(240px, 100%), 1fr)`.
+- The masthead stacked with the portrait *below* the bio — ~230px of scrolling
+  before the face appeared. `.masthead-text { order: 2 }` puts it first;
+  portrait 200→148px.
+- The sticky editor bar took 140px of a 568px screen; now 108px with *larger*
+  hit boxes.
+- Tap targets: the `↑`/`↓` list buttons were 27px wide and the Europass select
+  28px tall. All now ≥40px, including the header links, which were 17px-tall
+  inline text.
+
+Verified independently after the agent reported: zero horizontal overflow at
+320, 375 and 768 on `/`, `/experience`, `/cv` and `/edit`, and the masthead
+renders correctly at 375px. Desktop was checked by fingerprinting every
+element's box at 1200px before and after the three non-media-query rules —
+identical on all five pages.
+
+Known gap: at 768px tap targets stay at desktop sizing, because the breakpoint
+is 640 and widening it would change the two-column layout. `@media (pointer:
+coarse)` is the clean fix if iPad-portrait touch sizing matters.
+
+## 2026-08-28 — stopped generating a Europass PDF; added schema-v3.0 XML
+
+**Asked:** stop generating the Europass CV — the real one from europa.eu
+(`public/Md. Rafid Khan.pdf`) looks nothing like it. Then: use the published
+Europass XML Schema v3.0 from Interoperable Europe.
+
+### The Europass PDF is gone
+
+Right call. The `europasscv` LaTeX class renders the **2013** Europass layout;
+the real export is the 2020+ template — blue frame, purple logo, structured
+contact block. That rendering is Europass's own and cannot be reproduced in
+LaTeX. Removed `lib/latex-europass.ts`, `europass.tex`, the `/europass.tex`
+route, its PDF compilation, its editor preview tab, and its CI step.
+
+### Two XML formats now, and they are not interchangeable
+
+| File | Schema | Status |
+| --- | --- | --- |
+| `europass.xml` | Published Cedefop SkillsPassport **V3.0** | **XSD-validated.** Rejected by europass.europa.eu. |
+| `europass-profile.xml` | HR-XML `<Candidate>` | Undocumented. **Verified importing** (HTTP 200). |
+
+The V3.0 file is the one requested, and it now genuinely validates against the
+official XSD — a check that was impossible before, because the schema is not
+downloadable in working form. Getting there took some archaeology:
+
+- Only 3 of the 11 required `.xsd` files still exist. The other 8 are
+  `include`d/`import`ed from `europass.cedefop.europa.eu/xml/resources/`, which
+  serves HTML for every path and is not mirrored. Local stubs replace those
+  closed code lists with `xsd:string`, so structure and datatypes are checked
+  but code-list membership is not. Each stub says so.
+- The published `EuropassPrintingPreferences_V3.0-rc7.xsd` has a real defect: a
+  pattern facet with an unmatched `)`, which stops the schema compiling in any
+  conforming processor. Repaired locally, noted in the file.
+
+Validation immediately earned its keep: it caught that `personal_statement` is
+not a legal headline code in V3.0 (added in a later revision). The headline now
+uses `position` with the tagline, and the summary prose moved to
+`AchievementList`.
+
+**Still true, and unchanged by any of this:** V3.0 does not import at
+europass.europa.eu. That was established by uploading Europass's own published
+sample and getting HTTP 410 "old format … not supported anymore". Hence keeping
+`europass-profile.xml` alongside it.
+
 ## 2026-08-28 — tab icon
 
 Deleted `app/favicon.ico` (the create-next-app Next.js logo) and replaced it

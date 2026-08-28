@@ -1,6 +1,6 @@
 import "server-only";
 
-import { EUROPASS_PDF_FILENAME, PDF_FILENAME } from "./assets";
+import { PDF_FILENAME } from "./assets";
 
 export interface CompileResult {
   ok: boolean;
@@ -88,5 +88,4 @@ export async function compilePdfs(
 
 export const PDF_TARGETS = {
   ats: PDF_FILENAME,
-  europass: EUROPASS_PDF_FILENAME,
 } as const;

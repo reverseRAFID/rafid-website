@@ -1,14 +1,16 @@
 import "server-only";
 
 import { generateLatex } from "./latex";
-import { generateEuropassLatex } from "./latex-europass";
 import { generateEuropassCandidateXml } from "./europass-candidate";
+import { generateSkillsPassportXml } from "./europass-skillspassport";
 import type { CV } from "./cv-types";
 
 export const CV_JSON_PATH = "content/cv.json";
 export const CV_TEX_PATH = "main_reordered.tex";
-export const CV_EUROPASS_TEX_PATH = "europass.tex";
+/** Published Cedefop SkillsPassport schema (V3.0). */
 export const CV_EUROPASS_XML_PATH = "europass.xml";
+/** HR-XML Candidate — the only format europass.europa.eu imports. */
+export const CV_EUROPASS_PROFILE_PATH = "europass-profile.xml";
 
 export type PersistMode = "filesystem" | "github";
 
@@ -34,13 +36,13 @@ function serialiseJson(cv: CV): string {
 export async function persistCV(cv: CV): Promise<PersistResult> {
   const json = serialiseJson(cv);
   const tex = generateLatex(cv);
-  const europass = generateEuropassLatex(cv);
-  const europassXml = generateEuropassCandidateXml(cv);
+  const europassXml = generateSkillsPassportXml(cv);
+  const europassProfile = generateEuropassCandidateXml(cv);
 
   if (process.env.GITHUB_TOKEN && process.env.GITHUB_REPO) {
-    return commitToGitHub(json, tex, europass, europassXml);
+    return commitToGitHub(json, tex, europassXml, europassProfile);
   }
-  return writeToDisk(json, tex, europass, europassXml);
+  return writeToDisk(json, tex, europassXml, europassProfile);
 }
 
 /** Regenerates a .tex without saving — used by the download routes. */
@@ -48,19 +50,19 @@ export function renderLatex(cv: CV): string {
   return generateLatex(cv);
 }
 
-export function renderEuropassLatex(cv: CV): string {
-  return generateEuropassLatex(cv);
+export function renderEuropassXml(cv: CV): string {
+  return generateSkillsPassportXml(cv);
 }
 
-export function renderEuropassXml(cv: CV): string {
+export function renderEuropassProfileXml(cv: CV): string {
   return generateEuropassCandidateXml(cv);
 }
 
 async function writeToDisk(
   json: string,
   tex: string,
-  europass: string,
-  europassXml: string
+  europassXml: string,
+  europassProfile: string
 ): Promise<PersistResult> {
   const { writeFile } = await import("node:fs/promises");
   const { join } = await import("node:path");
@@ -69,9 +71,8 @@ async function writeToDisk(
   try {
     await writeFile(join(root, CV_JSON_PATH), json, "utf8");
     await writeFile(join(root, CV_TEX_PATH), tex, "utf8");
-    await writeFile(join(root, CV_EUROPASS_TEX_PATH), europass, "utf8");
-    // Written before compiling: the Europass .tex embeds this file into its PDF.
     await writeFile(join(root, CV_EUROPASS_XML_PATH), europassXml, "utf8");
+    await writeFile(join(root, CV_EUROPASS_PROFILE_PATH), europassProfile, "utf8");
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
@@ -86,16 +87,13 @@ async function writeToDisk(
   // Best effort: keeps the downloadable PDFs in step with the edit when a local
   // TeX toolchain is present. Never fails the save.
   const { compilePdfs, PDF_TARGETS } = await import("./pdf");
-  const pdf = await compilePdfs([
-    { tex, output: PDF_TARGETS.ats },
-    { tex: europass, output: PDF_TARGETS.europass },
-  ]);
+  const pdf = await compilePdfs([{ tex, output: PDF_TARGETS.ats }]);
 
   return {
     mode: "filesystem",
     detail:
-      `Wrote ${CV_JSON_PATH}, ${CV_TEX_PATH}, ${CV_EUROPASS_TEX_PATH} and ` +
-      `${CV_EUROPASS_XML_PATH} — ${pdf.detail}. ` +
+      `Wrote ${CV_JSON_PATH}, ${CV_TEX_PATH}, ${CV_EUROPASS_XML_PATH} and ` +
+      `${CV_EUROPASS_PROFILE_PATH} — ${pdf.detail}. ` +
       "Commit them when you are ready.",
   };
 }
@@ -135,8 +133,8 @@ async function github<T>(
 async function commitToGitHub(
   json: string,
   tex: string,
-  europass: string,
-  europassXml: string
+  europassXml: string,
+  europassProfile: string
 ): Promise<PersistResult> {
   const repo = process.env.GITHUB_REPO!;
   const branch = process.env.GITHUB_BRANCH || "main";
@@ -159,16 +157,16 @@ async function commitToGitHub(
         { path: CV_JSON_PATH, mode: "100644", type: "blob", content: json },
         { path: CV_TEX_PATH, mode: "100644", type: "blob", content: tex },
         {
-          path: CV_EUROPASS_TEX_PATH,
-          mode: "100644",
-          type: "blob",
-          content: europass,
-        },
-        {
           path: CV_EUROPASS_XML_PATH,
           mode: "100644",
           type: "blob",
           content: europassXml,
+        },
+        {
+          path: CV_EUROPASS_PROFILE_PATH,
+          mode: "100644",
+          type: "blob",
+          content: europassProfile,
         },
       ],
     }),

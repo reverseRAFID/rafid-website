@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Only the generated CV belongs in public/. Anything else dropped there becomes
+# publicly downloadable at its URL — a Europass export, for instance, carries
+# passport number, date of birth and home address that are not on the website.
+/public/*.pdf
+!/public/main_reordered.pdf

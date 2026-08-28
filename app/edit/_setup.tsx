@@ -52,30 +52,37 @@ export function SetupNotice() {
         unset. Set it and redeploy, and this page becomes the sign-in form.
       </p>
 
-      <table className="setup-table">
-        <thead>
-          <tr>
-            <th>Variable</th>
-            <th>Status</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          {vars.map((item) => (
-            <tr key={item.name}>
-              <td>
-                <code>{item.name}</code>
-              </td>
-              <td>
-                <span className={item.set ? "ok" : item.required ? "missing" : "optional"}>
-                  {item.set ? "set" : item.required ? "missing" : "not set"}
-                </span>
-              </td>
-              <td>{item.note}</td>
+      {/* Wider than a phone: scrolls in its own box, not the page. */}
+      <div className="setup-table-scroll">
+        <table className="setup-table">
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Status</th>
+              <th>What it does</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {vars.map((item) => (
+              <tr key={item.name}>
+                <td>
+                  <code>{item.name}</code>
+                </td>
+                <td>
+                  <span
+                    className={
+                      item.set ? "ok" : item.required ? "missing" : "optional"
+                    }
+                  >
+                    {item.set ? "set" : item.required ? "missing" : "not set"}
+                  </span>
+                </td>
+                <td>{item.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="section-title setup-heading">To enable editing on Vercel</h2>
       <ol className="setup-steps">
