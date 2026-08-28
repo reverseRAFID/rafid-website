@@ -232,6 +232,7 @@
         {
           "id": "shohojatri",
           "title": "Shohojatri: split fare, share ride!",
+          "date": "May 2024",
           "link": {
             "label": "reverseRAFID/Shohojatri",
             "url": "https://github.com/reverseRAFID/Shohojatri.git"
@@ -239,6 +240,23 @@
           "highlights": [
             "The innovative ride-sharing service that makes daily life easy and economical.",
             "An academic project for CSE370: Database Management, CSE, BRAC University."
+          ]
+        },
+        {
+          "id": "entry-7aaaab11",
+          "title": "RC Gear BD",
+          "subtitle": "Full-Stack E-Commerce Platform ",
+          "date": "Auguest 2026",
+          "featured": true,
+          "highlights": [
+            "- Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerised via Docker Compose.",
+            "- Designed the relational schema and data layer in PostgreSQL covering products, categories, orders, coupons, quotes, and user accounts, with migrations and documented schema/architecture references maintained alongside the code.",
+            "- Implemented the complete customer journey — catalog browsing, product detail pages, cart, checkout, and order tracking — plus an admin dashboard with sales reporting, banner management, coupon administration, and image uploads.",
+            "- Delivered authentication and authorisation with OAuth-based sign-in and role-based access control, hardened by request rate limiting and a dedicated security test suite.",
+            "- Integrated third-party courier and pricing/quotation flows to automate delivery cost calculation and order fulfilment.",
+            "- Migrated the frontend from Vite to the Next.js App Router, restructuring routing and rendering to enable server components and improve SEO and initial load performance.",
+            "- Established a design system and reusable component library (shadcn/ui + Tailwind) for consistent UI across storefront and admin surfaces.",
+            "- Wrote Go unit and integration tests across pricing, quoting, security, and HTTP handler layers, and maintained living documentation"
           ]
         }
       ]
