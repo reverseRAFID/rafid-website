@@ -22,7 +22,7 @@
       "title": "Summary",
       "europass": "about",
       "kind": "text",
-      "body": "Computer Science & Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university's Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems.",
+      "body": "Computer Science & Engineering graduate of BRAC University, specializing in wireless communication and computer vision for autonomous systems. Former Team Lead of BRACU Mongol-Tori, the university's Mars rover team, with three consecutive years of University Rover Challenge experience. Actively mentor undergraduate students in robotics and intelligent systems and Co-founder of a community led initiative BOT Engineers.",
       "useAsIntro": true
     },
     {
@@ -190,6 +190,7 @@
           "title": "Sponsorship & Business Development Lead",
           "subtitle": "*BRACU Mongol-Tori*, BRAC University, Dhaka, Bangladesh",
           "date": "July 2024 – July 2026",
+          "note": "Go · Gin · PostgreSQL · Next.js (App Router) · TypeScript · Tailwind CSS · Docker",
           "highlights": [
             "Established strategic industry-academia collaborations and secured MyActuator, SATEL, SBG Systems like others international sponsors, pitching technical proposals that translated the team's engineering roadmap into partner-facing value propositions.",
             "Established strategic industry-academia partnerships by securing sponsorships from international technology companies including SBG Systems, SATEL, and MyActuator, translating the team's engineering roadmap into compelling technical value propositions."
@@ -247,16 +248,17 @@
           "title": "RC Gear BD",
           "subtitle": "Full-Stack E-Commerce Platform ",
           "date": "Auguest 2026",
+          "note": "Go, Gin, PostgreSQL, Next.js, TypeScript, Tailwind CSS, Docker",
           "featured": true,
           "highlights": [
-            "- Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerised via Docker Compose.",
-            "- Designed the relational schema and data layer in PostgreSQL covering products, categories, orders, coupons, quotes, and user accounts, with migrations and documented schema/architecture references maintained alongside the code.",
-            "- Implemented the complete customer journey — catalog browsing, product detail pages, cart, checkout, and order tracking — plus an admin dashboard with sales reporting, banner management, coupon administration, and image uploads.",
-            "- Delivered authentication and authorisation with OAuth-based sign-in and role-based access control, hardened by request rate limiting and a dedicated security test suite.",
-            "- Integrated third-party courier and pricing/quotation flows to automate delivery cost calculation and order fulfilment.",
-            "- Migrated the frontend from Vite to the Next.js App Router, restructuring routing and rendering to enable server components and improve SEO and initial load performance.",
-            "- Established a design system and reusable component library (shadcn/ui + Tailwind) for consistent UI across storefront and admin surfaces.",
-            "- Wrote Go unit and integration tests across pricing, quoting, security, and HTTP handler layers, and maintained living documentation"
+            "Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerized via Docker Compose.",
+            "Designed the relational schema and data layer in PostgreSQL covering products, categories, orders, coupons, quotes, and user accounts, with migrations and documented schema/architecture references maintained alongside the code.",
+            "Implemented the complete customer journey — catalog browsing, product detail pages, cart, checkout, and order tracking — plus an admin dashboard with sales reporting, banner management, coupon administration, and image uploads.",
+            "Delivered authentication and authorization with OAuth-based sign-in and role-based access control, hardened by request rate limiting and a dedicated security test suite.",
+            "Integrated third-party courier and pricing/quotation flows to automate delivery cost calculation and order fulfillment.",
+            "Migrated the frontend from Vite to the Next.js App Router, restructuring routing and rendering to enable server components and improve SEO and initial load performance.",
+            "Established a design system and reusable component library (shadcn/ui + Tailwind) for consistent UI across storefront and admin surfaces.",
+            "Wrote Go unit and integration tests across pricing, quoting, security, and HTTP handler layers, and maintained living documentation"
           ]
         }
       ]
