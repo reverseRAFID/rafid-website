@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-09-02T03:48:57.943Z</CreationDate>
-    <LastUpdateDate>2026-09-02T03:48:57.943Z</LastUpdateDate>
+    <CreationDate>2026-09-02T05:57:18.174Z</CreationDate>
+    <LastUpdateDate>2026-09-02T05:57:18.174Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -137,6 +137,16 @@ Established strategic industry-academia partnerships by securing sponsorships fr
         <Title>Higher Secondary School, Dhaka, Bangladesh</Title>
         <Organisation>
           <Name>Saint Joseph Higher Secondary School</Name>
+        </Organisation>
+      </Education>
+      <Education>
+        <Period>
+          <From year="2018"/>
+          <Current>false</Current>
+        </Period>
+        <Title>Secondary School, Dhaka, Bangladesh</Title>
+        <Organisation>
+          <Name>Ideal School and College</Name>
         </Organisation>
       </Education>
       <Education>

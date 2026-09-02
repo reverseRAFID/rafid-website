@@ -205,6 +205,26 @@
                 </EducationDegree>
             </EducationOrganizationAttendance>
             <EducationOrganizationAttendance>
+                <hr:OrganizationName>Ideal School and College</hr:OrganizationName>
+                <OrganizationContact>
+                    <Communication>
+                        <Address>
+                            <oa:CityName>Dhaka</oa:CityName>
+                            <CountryCode>bd</CountryCode>
+                        </Address>
+                    </Communication>
+                </OrganizationContact>
+                <AttendancePeriod>
+                    <Ongoing>false</Ongoing>
+                </AttendancePeriod>
+                <EducationDegree>
+                    <hr:DegreeName>Secondary School</hr:DegreeName>
+                    <NationalClassification></NationalClassification>
+                    <CreditType></CreditType>
+                    <NumberOfCredit></NumberOfCredit>
+                </EducationDegree>
+            </EducationOrganizationAttendance>
+            <EducationOrganizationAttendance>
                 <hr:OrganizationName>Amateur Radio Licence</hr:OrganizationName>
                 <OrganizationContact>
                     <Communication>
