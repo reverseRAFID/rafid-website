@@ -119,12 +119,13 @@
           "title": "BOT Engineers",
           "subtitle": "Co-founder & COO",
           "date": "August 2025",
-          "note": "An innitiative with a view to make STEM education accessible to allover Bangladesh",
           "link": {
             "label": "website",
             "url": "https://www.botengineersbd.com/"
           },
-          "highlights": []
+          "highlights": [
+            "An innitiative with a view to make STEM education accessible to allover Bangladesh"
+          ]
         },
         {
           "id": "team-lead",

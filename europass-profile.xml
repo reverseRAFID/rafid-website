@@ -47,6 +47,7 @@
                         </eures:StartDate>
                         <hr:CurrentIndicator>false</hr:CurrentIndicator>
                     </eures:EmploymentPeriod>
+                    <oa:Description>&lt;p&gt;An innitiative with a view to make STEM education accessible to allover Bangladesh&lt;/p&gt;</oa:Description>
                     <City>Dhaka</City>
                     <Country>bd</Country>
                 </PositionHistory>
