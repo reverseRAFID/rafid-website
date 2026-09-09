@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-09-02T05:57:18.174Z</CreationDate>
-    <LastUpdateDate>2026-09-02T05:57:18.174Z</LastUpdateDate>
+    <CreationDate>2026-09-09T04:25:05.068Z</CreationDate>
+    <LastUpdateDate>2026-09-09T04:25:05.068Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -190,11 +190,7 @@ https://doi.org/10.1109/ICCIT60459.2023.10441161</Description>
         </Title>
         <Description>Adaptive Self-Supervision for Cross-Language Generalization in Multilingual Conformer-Based Visual Speech Recognition (Jan 2025 – Present)
 Field: Computer Vision
-The research explores a novel approach to multilingual visual speech recognition (VSR) through the development of a Conformer-based model enhanced with adaptive self-supervision for improved cross-language generalization.
-
-Design and Optimization of Antenna Systems for BRACU Mongol-Tori Mars Rover (Apr 2024 – Present)
-Field: Network and Vision
-Designing high-gain antenna for 900MHz and 5GHz communication modules.</Description>
+The research explores a novel approach to multilingual visual speech recognition (VSR) through the development of a Conformer-based model enhanced with adaptive self-supervision for improved cross-language generalization.</Description>
       </Achievement>
       <Achievement>
         <Title>
