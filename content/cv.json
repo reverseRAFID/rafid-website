@@ -104,7 +104,7 @@
         {
           "id": "frameworks",
           "label": "Frameworks",
-          "value": "Gin, Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django"
+          "value": "Gin, Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django\n"
         },
         {
           "id": "os",
@@ -259,7 +259,6 @@
           "title": "RC Gear BD",
           "subtitle": "Full-Stack E-Commerce Platform ",
           "date": "Auguest 2026",
-          "note": "Go, Gin, PostgreSQL, Next.js, TypeScript, Tailwind CSS, Docker",
           "featured": true,
           "highlights": [
             "Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerized via Docker Compose.",

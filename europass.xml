@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-09-09T04:25:05.068Z</CreationDate>
-    <LastUpdateDate>2026-09-09T04:25:05.068Z</LastUpdateDate>
+    <CreationDate>2026-09-09T04:27:33.471Z</CreationDate>
+    <LastUpdateDate>2026-09-09T04:27:33.471Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -166,6 +166,7 @@ Established strategic industry-academia partnerships by securing sponsorships fr
 Tools: Git, VS Code, Docker, SOLIDWORKS, MATLAB, Wireshark, LaTeX, LTspice, Cisco Packet Tracer
 Databases: PostgreSQL, MongoDB, MySQL
 Frameworks: Gin, Bootstrap, React.js, next.js, Node.js, Express.js, Flask, Django
+
 Operating Systems: Linux, Windows. RTOS</Description>
       </Computer>
     </Skills>
