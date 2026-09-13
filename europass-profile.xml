@@ -376,7 +376,15 @@
             </PersonCompetency>
             <PersonCompetency>
                 <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
-                <hr:CompetencyName>Windows. RTOS</hr:CompetencyName>
+                <hr:CompetencyName>Windows</hr:CompetencyName>
+            </PersonCompetency>
+            <PersonCompetency>
+                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
+                <hr:CompetencyName>ROS</hr:CompetencyName>
+            </PersonCompetency>
+            <PersonCompetency>
+                <hr:TaxonomyID>FREETEXT</hr:TaxonomyID>
+                <hr:CompetencyName>RTOS</hr:CompetencyName>
             </PersonCompetency>
         </Skills>
         <NetworksAndMemberships/>

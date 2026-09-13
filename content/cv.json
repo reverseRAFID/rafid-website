@@ -109,7 +109,7 @@
         {
           "id": "os",
           "label": "Operating Systems",
-          "value": "Linux, Windows. RTOS"
+          "value": "Linux, Windows, ROS, RTOS"
         }
       ]
     },
