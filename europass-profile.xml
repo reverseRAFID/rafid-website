@@ -141,30 +141,11 @@
                     </Communication>
                 </OrganizationContact>
                 <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">Judege</PositionTitle>
+                    <PositionTitle typeCode="FREETEXT">Judge</PositionTitle>
                     <eures:EmploymentPeriod>
                         <eures:StartDate>
                             <hr:FormattedDateTime>2026-08-01</hr:FormattedDateTime>
                         </eures:StartDate>
-                        <hr:CurrentIndicator>false</hr:CurrentIndicator>
-                    </eures:EmploymentPeriod>
-                    <City>Dhaka</City>
-                    <Country>bd</Country>
-                </PositionHistory>
-            </EmployerHistory>
-            <EmployerHistory>
-                <hr:OrganizationName></hr:OrganizationName>
-                <OrganizationContact>
-                    <Communication>
-                        <Address>
-                            <oa:CityName>Dhaka</oa:CityName>
-                            <CountryCode>bd</CountryCode>
-                        </Address>
-                    </Communication>
-                </OrganizationContact>
-                <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT"></PositionTitle>
-                    <eures:EmploymentPeriod>
                         <hr:CurrentIndicator>false</hr:CurrentIndicator>
                     </eures:EmploymentPeriod>
                     <City>Dhaka</City>

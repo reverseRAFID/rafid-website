@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-09-15T05:14:05.976Z</CreationDate>
-    <LastUpdateDate>2026-09-15T05:14:05.976Z</LastUpdateDate>
+    <CreationDate>2026-09-15T05:32:07.100Z</CreationDate>
+    <LastUpdateDate>2026-09-15T05:32:07.100Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -107,13 +107,10 @@ Real-time analysis and optimization of visual feed from Rover.</Activities>
           <From year="2026" month="--08"/>
           <Current>false</Current>
         </Period>
-        <Position><Label>Judege</Label></Position>
+        <Position><Label>Judge</Label></Position>
         <Employer>
           <Name>World Robotics Olympiad BD</Name>
         </Employer>
-      </WorkExperience>
-      <WorkExperience>
-        <Position><Label></Label></Position>
       </WorkExperience>
       <WorkExperience>
         <Period>
