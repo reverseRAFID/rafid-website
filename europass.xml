@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-10-14T15:04:04.310Z</CreationDate>
-    <LastUpdateDate>2026-10-14T15:04:04.310Z</LastUpdateDate>
+    <CreationDate>2026-10-14T15:05:54.479Z</CreationDate>
+    <LastUpdateDate>2026-10-14T15:05:54.479Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -65,10 +65,10 @@
           <From year="2025" month="--08"/>
           <Current>false</Current>
         </Period>
-        <Position><Label>BOT Engineers</Label></Position>
+        <Position><Label>Co-founder &amp; COO</Label></Position>
         <Activities>An initiative with a view to making STEM education accessible to all over Bangladesh</Activities>
         <Employer>
-          <Name>Co-founder &amp; COO</Name>
+          <Name>BOT Engineers</Name>
         </Employer>
       </WorkExperience>
       <WorkExperience>

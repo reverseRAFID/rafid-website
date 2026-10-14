@@ -52,7 +52,7 @@
                 </PositionHistory>
             </EmployerHistory>
             <EmployerHistory>
-                <hr:OrganizationName>Co-founder &amp; COO</hr:OrganizationName>
+                <hr:OrganizationName>BOT Engineers</hr:OrganizationName>
                 <OrganizationContact>
                     <Communication>
                         <Address>
@@ -62,7 +62,7 @@
                     </Communication>
                 </OrganizationContact>
                 <PositionHistory>
-                    <PositionTitle typeCode="FREETEXT">BOT Engineers</PositionTitle>
+                    <PositionTitle typeCode="FREETEXT">Co-founder &amp; COO</PositionTitle>
                     <eures:EmploymentPeriod>
                         <eures:StartDate>
                             <hr:FormattedDateTime>2025-08-01</hr:FormattedDateTime>
