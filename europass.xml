@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-10-17T19:37:16.136Z</CreationDate>
-    <LastUpdateDate>2026-10-17T19:37:16.136Z</LastUpdateDate>
+    <CreationDate>2026-11-18T05:21:49.603Z</CreationDate>
+    <LastUpdateDate>2026-11-18T05:21:49.603Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -56,6 +56,7 @@
           <Current>false</Current>
         </Period>
         <Position><Label>Robotics Teacher</Label></Position>
+        <Activities>Teaching STEM and preparing students for national and international competitions</Activities>
         <Employer>
           <Name>Glenrich International School</Name>
         </Employer>
