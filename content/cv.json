@@ -273,7 +273,7 @@
           "id": "entry-7aaaab11",
           "title": "RC Gear BD",
           "subtitle": "Full-Stack E-Commerce Platform ",
-          "date": "Auguest 2026",
+          "date": "August 2026",
           "highlights": [
             "Built and deployed a full-stack RC e-commerce platform using Go/Gin, Next.js, PostgreSQL, and Docker Compose, featuring customer storefront, checkout, order tracking, and admin dashboard.",
             "- Designed PostgreSQL schemas, migrations, and REST APIs.",
