@@ -2,8 +2,8 @@
 <SkillsPassport xmlns="http://europass.cedefop.europa.eu/Europass" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://europass.cedefop.europa.eu/Europass http://europass.cedefop.europa.eu/xml/EuropassSchema_V3.0.xsd" locale="en">
   <DocumentInfo>
     <DocumentType>ECV</DocumentType>
-    <CreationDate>2026-12-30T20:37:13.056Z</CreationDate>
-    <LastUpdateDate>2026-12-30T20:37:13.056Z</LastUpdateDate>
+    <CreationDate>2026-12-30T20:44:17.227Z</CreationDate>
+    <LastUpdateDate>2026-12-30T20:44:17.227Z</LastUpdateDate>
     <XSDVersion>V3.0</XSDVersion>
     <Generator>rafid-website</Generator>
   </DocumentInfo>
@@ -234,14 +234,13 @@ An academic project for CSE370: Database Management, CSE, BRAC University.
 
 RC Gear BD (Auguest 2026)
 Full-Stack E-Commerce Platform
-Built and shipped a full-stack e-commerce platform for RC hobby gear, spanning a Go/Gin REST API and a Next.js App Router storefront, with the entire local and deployment environment containerized via Docker Compose.
-Designed the relational schema and data layer in PostgreSQL covering products, categories, orders, coupons, quotes, and user accounts, with migrations and documented schema/architecture references maintained alongside the code.
-Implemented the complete customer journey — catalog browsing, product detail pages, cart, checkout, and order tracking — plus an admin dashboard with sales reporting, banner management, coupon administration, and image uploads.
-Delivered authentication and authorization with OAuth-based sign-in and role-based access control, hardened by request rate limiting and a dedicated security test suite.
-Integrated third-party courier and pricing/quotation flows to automate delivery cost calculation and order fulfillment.
-Migrated the frontend from Vite to the Next.js App Router, restructuring routing and rendering to enable server components and improve SEO and initial load performance.
-Established a design system and reusable component library (shadcn/ui + Tailwind) for consistent UI across storefront and admin surfaces.
-Wrote Go unit and integration tests across pricing, quoting, security, and HTTP handler layers, and maintained living documentation</Description>
+Built and deployed a full-stack RC e-commerce platform using Go/Gin, Next.js, PostgreSQL, and Docker Compose, featuring customer storefront, checkout, order tracking, and admin dashboard.
+- Designed PostgreSQL schemas, migrations, and REST APIs.
+- Implemented OAuth authentication, RBAC, rate limiting, and security testing.
+- Integrated courier, delivery pricing, quotation, and order fulfillment workflows.
+- Migrated Vite to Next.js App Router for improved SEO and performance.
+- Built reusable UI components with shadcn/ui and Tailwind CSS.
+- Developed Go unit/integration tests and maintained technical documentation.</Description>
       </Achievement>
       <Achievement>
         <Title>
